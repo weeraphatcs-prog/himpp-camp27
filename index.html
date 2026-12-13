@@ -77,6 +77,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .loading{color:var(--muted);padding:20px 0}
+/* venue */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vcard{background:var(--card);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:18px;border-top:5px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.vcard.main{border-top-color:var(--teal)}.vcard.old{border-top-color:#94a3b8}.vcard.new{border-top-color:var(--blue)}
+.vcard h3{font-size:20px}.vcard .loc{font-size:14px;color:var(--muted)}
+.vbig{font:700 34px/1.1 'Kanit',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.vbig small{font:400 15px 'Sarabun',sans-serif;color:var(--muted)}
+.vcard ul{margin:0;padding-left:20px;font-size:15px}.vcard li{margin:2px 0}
+.vcard .lbl{font:600 14px 'Kanit',sans-serif;color:var(--ink);margin-top:4px}
+.vcard .pro li::marker{color:var(--ok)}.vcard .con li::marker{color:var(--warn)}
+.vtbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.vtbl td{vertical-align:top}
+.prop{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
+.prop li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.prop li::before{counter-increment:p;content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 15px 'Kanit',sans-serif}
+.note{background:var(--warnbg);color:#78350f;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
+.calcframe{width:100%;border:0;display:block;min-height:900px;border-radius:12px;background:var(--bg)}
+.linkbtn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.detail{grid-template-columns:repeat(2,minmax(0,1fr))}.staff{grid-template-columns:repeat(2,minmax(0,1fr))}.addbox{grid-template-columns:1fr}.slot{grid-template-columns:96px minmax(0,1fr)}}
 @media(max-width:440px){.prow{flex-wrap:wrap}.pname{flex-basis:100%}.detail{grid-template-columns:1fr}.f.w2{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -91,6 +109,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <button role="tab" data-t="overview" aria-selected="true">ภาพรวม</button>
     <button role="tab" data-t="register" aria-selected="false">ลงทะเบียน</button>
     <button role="tab" data-t="program" aria-selected="false">โปรแกรม</button>
+    <button role="tab" data-t="venue" aria-selected="false">สถานที่</button>
+    <button role="tab" data-t="calc" aria-selected="false">ประมาณการ</button>
     <button role="tab" data-t="rooms" aria-selected="false">ห้องพัก</button>
     <button role="tab" data-t="cars" aria-selected="false">รถ</button>
     <button role="tab" data-t="groups" aria-selected="false">กลุ่มกิจกรรม</button>
@@ -132,6 +152,74 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
   <section id="program" hidden><div class="loading">กำลังโหลด…</div></section>
+  <section id="venue" hidden>
+    <div class="h2row" style="margin-top:4px"><h2>เทียบสถานที่</h2><span class="muted">อัปเดต 13 ธ.ค. 2026 · คิดที่ 70 คน · ตัวเลขเป็นค่าประมาณ</span></div>
+    <div class="vgrid">
+      <article class="vcard main">
+        <span class="badge b-ok" style="align-self:flex-start">ดีลแล้ว · ทางหลัก</span>
+        <h3>บ้านกอปรสุข แคมป์ปิ้ง</h3>
+        <div class="loc">ต.โหล่งขอด อ.พร้าว · ~60 กม.</div>
+        <div class="vbig">~570 <small>บาท/คน (Plan A)</small></div>
+        <div class="muted">รวม ~39,600 บาท · Plan B ~470 บาท/คน</div>
+        <div class="lbl">จุดเด่น</div>
+        <ul class="pro"><li>ถูกที่สุด ดีลเหมาลานแล้ว 6,000 บาท</li><li>ใช้อาคารทำกิจกรรมฟรี</li><li>บ้าน 4 หลังสำหรับครอบครัว/ผู้สูงอายุ</li><li>อยู่ต่อได้ถึงหลัง 16:00</li></ul>
+        <div class="lbl">ข้อควรระวัง</div>
+        <ul class="con"><li>ไกลที่สุด</li><li>ต้องเช่าเต็นท์เอง (กำลังต่อรองร้าน)</li><li>ห้องน้ำจำกัด อาบ 4 + ส้วม 2 ต่อฝั่ง</li><li>จอดรถ ~20 คัน รถเข้าลานไม่ได้</li></ul>
+      </article>
+      <article class="vcard old">
+        <span class="badge b-no" style="align-self:flex-start">ค่ายปี 2026 · ตัวเทียบ</span>
+        <h3>ภูอิงฟ้า รีสอร์ท</h3>
+        <div class="loc">อ.แม่ริม โซนม่อนแจ่ม</div>
+        <div class="vbig">~800 <small>บาท/คน (จ่ายจริงปีที่แล้ว)</small></div>
+        <div class="muted">ปี 2026: 55 คน รวม 43,972 บาท · ถ้า 70 คน ~56,000</div>
+        <div class="lbl">จุดเด่น</div>
+        <ul class="pro"><li>เคยใช้แล้ว รู้ระบบ</li><li>ห้องพัก + ร้านอาหารในตัว</li></ul>
+        <div class="lbl">ข้อควรระวัง</div>
+        <ul class="con"><li>ปีที่แล้วค่าสมัครไม่พอ ใช้งบกลาง 11,000 + สำรอง 2,609</li><li>ยังไม่ได้ขอราคาปี 2027</li></ul>
+      </article>
+      <article class="vcard new">
+        <span class="badge b-wait" style="align-self:flex-start">ข้อเสนอใหม่ · รอใบเสนอราคา</span>
+        <h3>วังธาร รีสอร์ท</h3>
+        <div class="loc">ต.ลวงเหนือ อ.ดอยสะเก็ด (แม่กวง) · ~26 กม.</div>
+        <div class="vbig">~950–1,100 <small>บาท/คน</small></div>
+        <div class="muted">รวม ~67,000–77,000 บาท · เอกสารระบุ 600–1,200</div>
+        <div class="lbl">จุดเด่น</div>
+        <ul class="pro"><li>ใกล้เมืองที่สุด</li><li>ห้องพักคู่ + เรือนพักรวม ไม่ต้องจัดเต็นท์</li><li>ห้องประชุมใหญ่ + ห้องย่อย ลานหญ้า สระว่ายน้ำ</li><li>อาหารจัดเลี้ยงในตัว (เริ่ม 250 บาท/คน)</li></ul>
+        <div class="lbl">ข้อควรระวัง</div>
+        <ul class="con"><li>แพงที่สุด ราคายังเป็นค่าประมาณ</li><li>เช็กเอาท์ 12:00 ต้องขอต่อเวลาถ้ามีกิจกรรมบ่าย</li><li>รูปในเอกสารเป็นภาพตัวอย่าง ควรขอรูปจริงหรือไปดูสถานที่</li></ul>
+      </article>
+    </div>
+
+    <div class="h2row"><h2>ตารางเทียบ</h2></div>
+    <div class="card scroll"><table class="vtbl">
+      <thead><tr><th>หัวข้อ</th><th>บ้านกอปรสุข</th><th>ภูอิงฟ้า (2026)</th><th>วังธาร</th></tr></thead>
+      <tbody>
+        <tr><td>ระยะทาง</td><td>~60 กม. ไกลสุด</td><td>แม่ริม</td><td>~26 กม. ใกล้สุด</td></tr>
+        <tr><td>ที่นอน</td><td>บ้าน 4 หลัง (23 คน) + เต็นท์เช่า</td><td>ห้องพัก</td><td>ห้องคู่ + เรือนพักรวม</td></tr>
+        <tr><td>พื้นที่กิจกรรม</td><td>อาคาร (ฟรี) + ลาน</td><td>ห้องจัดงาน</td><td>ห้องประชุม 100 คน + ลานหญ้า</td></tr>
+        <tr><td>อาหาร</td><td>จัดเอง ~180 บาท/คน (4 มื้อ)</td><td>ร้านในรีสอร์ท</td><td>จัดเลี้ยง เริ่ม 250 บาท/คน</td></tr>
+        <tr><td>เวลาใช้สถานที่</td><td>ถึงหลัง 16:00 ได้</td><td>–</td><td>เข้า 13:00 · ออก 12:00</td></tr>
+        <tr><td>ต่อหัว</td><td><b>~570</b> (A) · ~470 (B)</td><td><b>~800</b></td><td><b>~950–1,100</b></td></tr>
+        <tr><td>รวม 70 คน</td><td>~39,600 (A) · ~32,400 (B)</td><td>~56,000</td><td>~67,000–77,000</td></tr>
+        <tr><td>สถานะ</td><td>ดีลแล้ว</td><td>ยังไม่ได้ขอราคา</td><td>รอใบเสนอราคา · 081-021-8080</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">กอปรสุขคิดจากหน้าประมาณการ (ยังไม่บวกสำรอง 10%) · วังธารคิดจากห้อง ~650 บาท/ห้อง พัก 3 คน + อาหาร 3 มื้อ ยังไม่รวมห้องประชุม · ภูอิงฟ้าคิดจากราคาปีที่แล้ว</p>
+
+    <div class="h2row"><h2>ข้อเสนอ</h2></div>
+    <div class="card">
+      <ol class="prop">
+        <li><div><b>ทางหลัก: บ้านกอปรสุข</b> ถูกกว่าวังธารราว 27,000–37,000 บาทที่ 70 คน และดีลจบแล้ว ค่าสมัครขั้นต่ำ ~630 บาท (Plan A รวมสำรอง)</div></li>
+        <li><div><b>ทางสำรอง: วังธาร</b> เหมาะถ้าทีมเน้นความสะดวกของครอบครัวและผู้สูงอายุ หรือเรื่องเต็นท์ไม่ลงตัว ค่าสมัครจะอยู่ราว 1,000 บาท หรือต้องใช้งบกลางช่วย</div></li>
+        <li><div><b>ขั้นต่อไป:</b> ขอใบเสนอราคาจริงจากวังธาร (ราคาต่อห้องหรือต่อคน, แพ็กเกจอาหาร 3 มื้อ + ห้องประชุม 70 คน, ว่าง 8–9 ม.ค., รูปสถานที่จริง) แล้วให้ทีมตัดสินใจในการประชุมครั้งถัดไป</div></li>
+      </ol>
+      <p style="margin:14px 0 4px"><button class="btn" type="button" data-go="calc">ลองปรับตัวเลขในหน้าประมาณการ</button></p>
+    </div>
+  </section>
+  <section id="calc" hidden>
+    <div class="h2row" style="margin-top:4px"><h2>ประมาณการค่าค่าย</h2><a class="muted" href="calc.html" target="_blank" rel="noopener">เปิดเต็มจอ ↗</a></div>
+    <iframe id="calcFrame" class="calcframe" title="ประมาณการค่าค่ายปีใหม่ 2027"></iframe>
+  </section>
   <section id="rooms" hidden></section>
   <section id="cars" hidden></section>
   <section id="groups" hidden></section>
@@ -152,11 +240,26 @@ const run = (fn, ...args) => fetch(API, { method: 'POST', credentials: 'omit', h
 
 /* tabs */
 const showTab = t => {
-  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-selected', b.dataset.t === t); if (b.dataset.t === t) try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch(e) {} });
   document.querySelectorAll('main>section').forEach(s => s.hidden = s.id !== t);
   if (t === 'register' && !REGD && PIN) login(PIN, true);
+  if (t === 'calc') loadCalc();
+  try { history.replaceState(null, '', t === 'overview' ? location.pathname : '#' + t); } catch(e) {}
 };
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.t); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { showTab(b.dataset.go); window.scrollTo(0, 0); } });
+const loadCalc = () => {
+  const f = $('#calcFrame');
+  if (f.dataset.on) return;
+  f.dataset.on = '1';
+  f.addEventListener('load', () => {
+    try {
+      const d = f.contentDocument, fit = () => { f.style.height = d.documentElement.scrollHeight + 'px'; };
+      fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
+    } catch(e) {}
+  });
+  f.src = 'calc.html';
+};
 
 /* public */
 function renderPublic() {
@@ -350,6 +453,7 @@ $('#addForm').addEventListener('submit', e => {
 
 loadPublic();
 PIN = store.get('camp27pin');
+{ const h0 = location.hash.slice(1); if (h0 && document.getElementById(h0) && document.querySelector(`#tabs [data-t="${h0}"]`)) showTab(h0); }
 }
 </script>
 </body>
