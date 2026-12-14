@@ -67,52 +67,48 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .note{font-size:13px;color:var(--muted);margin:6px 0 12px}
 @media(max-width:860px){main{grid-template-columns:1fr}.out{position:static;order:-1}}
 @media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 100px}.house{grid-template-columns:auto minmax(0,1fr) 56px 80px}.hhead{grid-template-columns:auto minmax(0,1fr) 56px 80px}.bar{grid-template-columns:84px minmax(0,1fr) 80px}}
+.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.chk input[type=radio]{width:20px;height:20px}
+.row.incl label{color:var(--muted);text-decoration:line-through}.row.incl input{opacity:.5}
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="./#venue" target="_top">← หน้าหลักค่าย</a>
   <h1>ประมาณการค่าค่ายปีใหม่ 2027</h1>
-  <p>บ้านกอปรสุข แคมป์ปิ้ง · 8–9 ม.ค. 2027 · แก้ตัวเลขช่องไหนก็ได้ ผลคำนวณใหม่ทันที</p>
+  <p>ภูอิงฟ้า รีสอร์ท · 8–9 ม.ค. 2027 · แก้ตัวเลขช่องไหนก็ได้ ผลคำนวณใหม่ทันที</p>
 </header>
 <main>
 <div class="in">
   <section class="card">
     <h2>จำนวนคน</h2>
     <div class="row"><label for="n">ผู้ร่วมค่ายทั้งหมด<small>รวมเด็ก</small></label><input id="n" type="number" min="1" step="1"></div>
-    <div class="row"><label for="free">ในนั้นเป็นเด็กที่เข้าฟรี<small>ไม่จ่ายค่าสมัคร แต่ยังคิดค่าอาหาร</small></label><input id="free" type="number" min="0" step="1"></div>
+    <div class="row"><label for="free">เด็กที่ไม่เก็บค่าสมัคร<small>ยังคิดค่าที่พักและอาหาร</small></label><input id="free" type="number" min="0" step="1"></div>
+    <div class="row"><label for="vfree">เด็กที่รีสอร์ทไม่คิดเงิน<small>ถ้ารีสอร์ทให้ฟรี ใส่จำนวน</small></label><input id="vfree" type="number" min="0" step="1"></div>
   </section>
   <section class="card">
-    <h2>ค่าสถานที่</h2>
-    <div class="row"><label for="site">ค่าเหมาลาน</label><input id="site" type="number" min="0" step="100"></div>
-    <div class="row"><label for="gas">ค่าแก๊สใช้ครัว</label><input id="gas" type="number" min="0" step="50"></div>
-    <div class="row"><label for="other">ค่าใช้จ่ายคงที่อื่น<small>เช่น เครื่องเสียง ป้าย ของรางวัล</small></label><input id="other" type="number" min="0" step="100"></div>
+    <h2>แพ็กเกจรีสอร์ท</h2>
+    <div class="row"><label for="pkg">ราคาต่อคน<small>รวมห้องพัก + อาหาร 1 มื้อ</small></label><input id="pkg" type="number" min="0" step="10"></div>
+    <div class="row"><label for="other">ค่าใช้จ่ายคงที่อื่น<small>เช่น ห้องกิจกรรม เครื่องเสียง ป้าย ของรางวัล</small></label><input id="other" type="number" min="0" step="100"></div>
+    <p class="note" style="margin:10px 0 2px">มื้อที่รวมในแพ็กเกจ (รอยืนยันกับรีสอร์ท)</p>
+    <div class="meals" role="radiogroup" aria-label="มื้อที่รวมในแพ็กเกจ">
+      <label class="chk"><input type="radio" name="inc" value="fDin"> เย็นวันศุกร์</label>
+      <label class="chk"><input type="radio" name="inc" value="fLate"> มื้อดึก</label>
+      <label class="chk"><input type="radio" name="inc" value="fBf"> เช้าวันเสาร์</label>
+      <label class="chk"><input type="radio" name="inc" value="fLun"> เที่ยงวันเสาร์</label>
+    </div>
   </section>
   <section class="card">
-    <h2>บ้านพัก</h2>
-    <div class="btns" role="group" aria-label="เลือกแผน"><button type="button" class="ghost" data-plan="A" aria-pressed="false">Plan A · บ้าน 4 หลัง</button><button type="button" class="ghost" data-plan="B" aria-pressed="false">Plan B · เรือนมาลัย + ป่าสัก 3</button></div>
-    <div class="hhead"><span></span><span>บ้าน</span><span>คน</span><span>ราคา</span></div>
-    <div id="houses"></div>
-    <p class="note">คนที่นอนบ้านไม่ต้องเช่าเต็นท์</p>
-  </section>
-  <section class="card">
-    <h2>อาหารและอุปกรณ์ (บาท/คน)</h2>
+    <h2>อาหารมื้ออื่นและอุปกรณ์ (บาท/คน)</h2>
     <div class="row"><label for="fDin">อาหารเย็นวันศุกร์<small>ใส่ 0 ถ้าให้ทานก่อนมา</small></label><input id="fDin" type="number" min="0" step="5"></div>
     <div class="row"><label for="fLate">มื้อดึก</label><input id="fLate" type="number" min="0" step="5"></div>
     <div class="row"><label for="fBf">มื้อเช้า</label><input id="fBf" type="number" min="0" step="5"></div>
     <div class="row"><label for="fLun">มื้อเที่ยง</label><input id="fLun" type="number" min="0" step="5"></div>
-    <div class="row"><label for="fSnk">กาแฟ ของว่าง น้ำดื่ม</label><input id="fSnk" type="number" min="0" step="5"></div>
+    <div class="row"><label for="fSnk">กาแฟ ของว่าง น้ำดื่ม<small>รีสอร์ทไม่จัดให้ เตรียมเอง</small></label><input id="fSnk" type="number" min="0" step="5"></div>
     <div class="row"><label for="sup">อุปกรณ์ ป้ายชื่อ ยา</label><input id="sup" type="number" min="0" step="5"></div>
+    <p class="note">มื้อที่รีสอร์ทรวมให้ จะไม่ถูกนับซ้ำ</p>
   </section>
   <section class="card">
-    <h2>เต็นท์และการเดินทาง</h2>
-    <label class="chk"><input id="tentOn" type="checkbox"> รวมค่าเช่าเต็นท์ในค่าสมัคร</label>
-    <div class="row"><label for="tent">ค่าเช่าเต็นท์ (บาท/หลัง)<small>CM-Camping เต็นท์ 3 คน 250 ราคาเต็ม</small></label><input id="tent" type="number" min="0" step="10"></div>
-    <div class="row"><label for="per">นอนเต็นท์ละ (คน)</label><input id="per" type="number" min="1" max="6" step="1"></div>
-    <div class="row"><label for="gs">กราวด์ชีท (บาท/หลัง)</label><input id="gs" type="number" min="0" step="10"></div>
-    <div class="row"><label for="pad">แผ่นรองนอนโฟม (บาท/คน)</label><input id="pad" type="number" min="0" step="5"></div>
-    <div class="row"><label for="bag">ถุงนอน (บาท/คน)<small>ใส่ 0 ถ้าให้นำมาเอง</small></label><input id="bag" type="number" min="0" step="5"></div>
-    <div class="row"><label for="ownTent">คนที่นำเต็นท์มาเอง<small>ไม่ต้องเช่า</small></label><input id="ownTent" type="number" min="0" step="1"></div>
+    <h2>การเดินทางและสำรอง</h2>
     <label class="chk"><input id="fuelOn" type="checkbox"> รวมค่าน้ำมันรถในค่าสมัคร</label>
     <div class="row"><label for="fuel">ค่าน้ำมัน (บาท/คน)</label><input id="fuel" type="number" min="0" step="10"></div>
     <div class="row"><label for="buf">เผื่อสำรอง (%)</label><input id="buf" type="number" min="0" max="50" step="1"></div>
@@ -144,13 +140,8 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 
   <section class="card">
     <h2>ค่าสมัครขั้นต่ำตามจำนวนคน</h2>
-    <div class="scroll"><table><thead><tr><th>คน</th><th>ค่าใช้จ่ายรวม</th><th>ขั้นต่ำ/คน</th><th>ที่ค่าสมัครที่กรอก</th></tr></thead><tbody id="tbl"></tbody></table></div>
-    <p class="note">ตารางใช้สัดส่วนเด็กฟรีและคนนำเต็นท์มาเองตามช่องกรอก</p>
-  </section>
-  <section class="card">
-    <h2>เทียบ Plan A กับ Plan B</h2>
-    <div class="scroll"><table><thead><tr><th>คน</th><th>Plan A ขั้นต่ำ</th><th>Plan B ขั้นต่ำ</th><th>A แพงกว่า</th></tr></thead><tbody id="cmp"></tbody></table></div>
-    <p class="note">A = บ้าน 4 หลัง · B = เรือนมาลัย + ป่าสัก 3 · ในวงเล็บรวมเผื่อสำรอง · ใช้ราคาอาหารและเต็นท์ตามช่องกรอก</p>
+    <div class="scroll"><table><thead><tr><th>คน</th><th>ค่าใช้จ่ายรวม</th><th>ขั้นต่ำ/คน</th><th>รวมสำรอง</th><th>ที่ค่าสมัครที่กรอก</th></tr></thead><tbody id="tbl"></tbody></table></div>
+    <p class="note">ตารางใช้สัดส่วนเด็กฟรีตามช่องกรอก · ปีที่แล้ว (ภูอิงฟ้า 55 คน) จ่ายจริง ~800 บาท/คน</p>
   </section>
   <div class="btns"><button id="copy" type="button">คัดลอกสรุป</button></div>
   <p class="note" id="copied" role="status"></p>
@@ -159,42 +150,41 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 <script>
 if (window.self !== window.top) { document.documentElement.classList.add('embed'); document.documentElement.dataset.theme = 'light'; }
 {
-const D = {n:60, free:0, site:6000, gas:200, other:0, fDin:0, fLate:40, fBf:50, fLun:60, fSnk:30, sup:30, tentOn:true, tent:250, per:3, gs:30, pad:20, bag:0, ownTent:0, fuelOn:false, fuel:90, buf:10, fee:450,
-  houses:[{name:'เรือนมาลัย',cap:10,price:4000,on:true},{name:'ป่าสัก 3',cap:3,price:1000,on:true},{name:'บ้าน 915',cap:5,price:3800,on:false},{name:'บ้าน 910',cap:5,price:4500,on:false}]};
-const KEY='camp27calc2';
+const D = {n:70, free:0, vfree:0, pkg:580, other:0, inc:'fBf', fDin:0, fLate:40, fBf:50, fLun:60, fSnk:30, sup:30, fuelOn:false, fuel:60, buf:10, fee:800};
+const KEY = 'camp27calc3';
 let S;
-try { S = Object.assign(JSON.parse(JSON.stringify(D)), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = JSON.parse(JSON.stringify(D)); }
+try { S = Object.assign({}, D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = Object.assign({}, D); }
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('th-TH');
-const NUMS = ['n','free','site','gas','other','fDin','fLate','fBf','fLun','fSnk','sup','tent','per','gs','pad','bag','ownTent','fuel','buf','fee'];
-const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NUMS = ['n','free','vfree','pkg','other','fDin','fLate','fBf','fLun','fSnk','sup','fuel','buf','fee'];
+const MEALS = ['fDin','fLate','fBf','fLun'];
+const MNAME = {fDin:'เย็นวันศุกร์', fLate:'มื้อดึก', fBf:'เช้าวันเสาร์', fLun:'เที่ยงวันเสาร์'};
 
-function renderHouses(){
-  $('houses').innerHTML = S.houses.map((h,i)=>`<div class="house"><input type="checkbox" data-h="${i}" data-k="on" ${h.on?'checked':''} aria-label="จอง ${esc(h.name)}" style="width:22px;height:22px;accent-color:#0a2472"><span>${esc(h.name)}</span><input type="number" min="0" data-h="${i}" data-k="cap" value="${h.cap}" aria-label="จำนวนคน ${esc(h.name)}"><input type="number" min="0" step="100" data-h="${i}" data-k="price" value="${h.price}" aria-label="ราคา ${esc(h.name)}"></div>`).join('');
+function fill(){
+  NUMS.forEach(k => $(k).value = S[k]);
+  $('fuelOn').checked = S.fuelOn;
+  document.querySelectorAll('[name=inc]').forEach(r => r.checked = r.value === S.inc);
+  MEALS.forEach(k => { const inp = $(k); const on = k === S.inc; inp.disabled = on; inp.closest('.row').classList.toggle('incl', on); });
 }
-function fill(){ NUMS.forEach(k=>$(k).value=S[k]); $('tentOn').checked=S.tentOn; $('fuelOn').checked=S.fuelOn; renderHouses(); }
 
 function calc(n, s){
   n = Math.max(1, n);
-  const free = Math.min(s.free, n);
-  const hs = s.houses.filter(h=>h.on);
-  const houseCap = hs.reduce((a,h)=>a+(+h.cap||0),0);
-  const houseCost = hs.reduce((a,h)=>a+(+h.price||0),0);
-  const food = (+s.fDin + +s.fLate + +s.fBf + +s.fLun + +s.fSnk) * n;
-  const sup = +s.sup * n;
-  const renters = s.tentOn ? Math.max(0, n - Math.min(houseCap, n) - (+s.ownTent||0)) : 0;
-  const tents = Math.ceil(renters / Math.max(1, +s.per||3));
-  const tent = tents * ((+s.tent||0) + (+s.gs||0)) + renters * ((+s.pad||0) + (+s.bag||0));
-  const fuel = s.fuelOn ? (+s.fuel||0) * n : 0;
-  const site = (+s.site||0) + (+s.gas||0) + (+s.other||0);
-  const total = site + houseCost + food + sup + tent + fuel;
+  const free = Math.min(+s.free || 0, n);
+  const vfree = Math.min(+s.vfree || 0, n);
+  const venue = (+s.pkg || 0) * (n - vfree);
+  const meals = MEALS.filter(k => k !== s.inc).reduce((a, k) => a + (+s[k] || 0), 0) + (+s.fSnk || 0);
+  const food = meals * n;
+  const sup = (+s.sup || 0) * n;
+  const fuel = s.fuelOn ? (+s.fuel || 0) * n : 0;
+  const other = +s.other || 0;
+  const total = venue + food + sup + fuel + other;
   const payers = Math.max(1, n - free);
   const raw = total / payers;
-  const withBuf = raw * (1 + (+s.buf||0)/100);
-  return {n, payers, total, raw, minRaw: Math.ceil(raw/10)*10, minFee: Math.ceil(withBuf/10)*10,
-    parts:[['สถานที่',site,'#0a2472'],['บ้านพัก',houseCost,'#2563eb'],['อาหาร',food,'#06d6a0'],['อุปกรณ์',sup,'#48cae4'],['เช่าเต็นท์',tent,'#94a3b8'],['น้ำมันรถ',fuel,'#64748b']].filter(p=>p[1]>0),
-    houseCap, renters, tents};
+  const withBuf = raw * (1 + (+s.buf || 0) / 100);
+  return {n, payers, total, minRaw: Math.ceil(raw / 10) * 10, minFee: Math.ceil(withBuf / 10) * 10,
+    parts: [['ที่พัก+1 มื้อ', venue, '#0a2472'], ['อาหารมื้ออื่น', food, '#06d6a0'], ['อุปกรณ์', sup, '#48cae4'], ['น้ำมันรถ', fuel, '#64748b'], ['คงที่อื่น', other, '#94a3b8']].filter(p => p[1] > 0)};
 }
+function scaled(k){ const base = Math.max(1, +S.n); return Object.assign({}, S, {free: Math.round((+S.free || 0) * k / base), vfree: Math.round((+S.vfree || 0) * k / base)}); }
 
 function render(){
   const r = calc(+S.n, S);
@@ -206,39 +196,25 @@ function render(){
   const res = $('res');
   res.className = 'res ' + (diff >= 0 ? 'good' : 'bad');
   res.textContent = fee ? (diff >= 0 ? `เก็บ ${fmt(fee)} บาท เหลือ ${fmt(diff)} บาท` : `เก็บ ${fmt(fee)} บาท ขาด ${fmt(-diff)} บาท`) : '';
-  let be = '';
-  if (fee) { for (let k = 1; k <= 300; k++) { const c = calc(k, scaled(k)); if (fee * c.payers >= c.total) { be = `คุ้มทุนเมื่อมีประมาณ ${k} คนขึ้นไป`; break; } } if (!be) be = 'ค่าสมัครนี้ไม่คุ้มทุนแม้มี 300 คน'; }
-  $('be').textContent = be + (r.houseCap ? ` · นอนบ้าน ${Math.min(r.houseCap, r.n)} คน` : '') + (S.tentOn ? ` · เช่าเต็นท์ ${r.renters} คน (${r.tents} หลัง)` : '');
-  const max = Math.max(...r.parts.map(p=>p[1]), 1);
-  $('bars').innerHTML = r.parts.map(p=>`<div class="bar"><span>${p[0]}</span><div class="track"><i style="width:${(p[1]/max*100).toFixed(1)}%;background:${p[2]}"></i></div><span class="num">${fmt(p[1])}</span></div>`).join('') + `<div class="bar" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><b>รวม</b><span></span><b class="num">${fmt(r.total)}</b></div>`;
-  $('tbl').innerHTML = [40,50,60,70,80].map(k=>{ const c = calc(k, scaled(k)); const d = fee * c.payers - c.total;
-    return `<tr><td>${k}</td><td>${fmt(c.total)}</td><td>${fmt(c.minRaw)}</td><td class="${d>=0?'good':'bad'}">${fee ? (d>=0?'เหลือ ':'ขาด ')+fmt(Math.abs(d)) : '–'}</td></tr>`; }).join('');
-  renderCmp();
+  $('be').textContent = `รีสอร์ทรวมมื้อ${MNAME[S.inc]} · คนที่จ่ายค่าสมัคร ${fmt(r.payers)} คน`;
+  const max = Math.max(...r.parts.map(p => p[1]), 1);
+  $('bars').innerHTML = r.parts.map(p => `<div class="bar"><span>${p[0]}</span><div class="track"><i style="width:${(p[1] / max * 100).toFixed(1)}%;background:${p[2]}"></i></div><span class="num">${fmt(p[1])}</span></div>`).join('') + `<div class="bar" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><b>รวม</b><span></span><b class="num">${fmt(r.total)}</b></div>`;
+  $('tbl').innerHTML = [50, 60, 70, 80].map(k => { const c = calc(k, scaled(k)); const d = fee * c.payers - c.total;
+    return `<tr><td>${k}</td><td>${fmt(c.total)}</td><td>${fmt(c.minRaw)}</td><td>${fmt(c.minFee)}</td><td class="${d >= 0 ? 'good' : 'bad'}">${fee ? (d >= 0 ? 'เหลือ ' : 'ขาด ') + fmt(Math.abs(d)) : '–'}</td></tr>`; }).join('');
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
 }
-const PLANS = {A:[true,true,true,true], B:[true,true,false,false]};
-const planOf = s => { const on = s.houses.map(h=>!!h.on).join(); return Object.keys(PLANS).find(k=>PLANS[k].join()===on) || ''; };
-const withPlan = (s,p) => Object.assign({}, s, {houses: s.houses.map((h,i)=>Object.assign({}, h, {on: PLANS[p][i]}))});
-function renderCmp(){
-  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.plan===planOf(S)));
-  $('cmp').innerHTML = [50,60,70,80].map(k=>{ const a = calc(k, withPlan(scaled(k),'A')), b = calc(k, withPlan(scaled(k),'B'));
-    return `<tr><td>${k}</td><td>${fmt(a.minRaw)} (${fmt(a.minFee)})</td><td>${fmt(b.minRaw)} (${fmt(b.minFee)})</td><td>${fmt(a.minRaw-b.minRaw)}</td></tr>`; }).join('');
-}
-// keep free kids and own-tent counts in proportion when the head count changes
-function scaled(k){ const base = Math.max(1, +S.n); return Object.assign({}, S, {free: Math.round((+S.free||0)*k/base), ownTent: Math.round((+S.ownTent||0)*k/base)}); }
 
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.dataset.h != null) { const h = S.houses[+t.dataset.h]; if (t.dataset.k === 'on') h.on = t.checked; else h[t.dataset.k] = Math.max(0, +t.value || 0); }
-  else if (t.id === 'tentOn' || t.id === 'fuelOn') S[t.id] = t.checked;
+  if (t.name === 'inc') { S.inc = t.value; fill(); }
+  else if (t.id === 'fuelOn') S.fuelOn = t.checked;
   else if (NUMS.includes(t.id)) S[t.id] = Math.max(0, +t.value || 0);
   render();
 });
-document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{ S.houses.forEach((h,i)=>h.on=PLANS[b.dataset.plan][i]); renderHouses(); render(); }));
-$('reset').addEventListener('click', () => { S = JSON.parse(JSON.stringify(D)); fill(); render(); });
+$('reset').addEventListener('click', () => { S = Object.assign({}, D); fill(); render(); });
 $('copy').addEventListener('click', async () => {
   const r = calc(+S.n, S);
-  const lines = [`ประมาณการค่าค่ายปีใหม่ 2027 (${S.n} คน${planOf(S)?' · Plan '+planOf(S):''})`, ...r.parts.map(p=>`- ${p[0]}: ${fmt(p[1])} บาท`), `รวม ${fmt(r.total)} บาท`, `ค่าสมัครขั้นต่ำ ${fmt(r.minRaw)} บาท (รวมสำรอง ${S.buf}% = ${fmt(r.minFee)} บาท)`, S.fee ? $('res').textContent : ''].filter(Boolean);
+  const lines = [`ประมาณการค่าค่ายปีใหม่ 2027 · ภูอิงฟ้า รีสอร์ท (${S.n} คน)`, `แพ็กเกจ ${fmt(S.pkg)} บาท/คน รวมห้องพัก + มื้อ${MNAME[S.inc]}`, ...r.parts.map(p => `- ${p[0]}: ${fmt(p[1])} บาท`), `รวม ${fmt(r.total)} บาท`, `ค่าสมัครขั้นต่ำ ${fmt(r.minRaw)} บาท (รวมสำรอง ${S.buf}% = ${fmt(r.minFee)} บาท)`, S.fee ? $('res').textContent : ''].filter(Boolean);
   try { await navigator.clipboard.writeText(lines.join('\n')); $('copied').textContent = 'คัดลอกแล้ว วางในแชทได้เลย'; } catch(e) { $('copied').textContent = 'คัดลอกไม่ได้ในหน้านี้'; }
 });
 fill(); render();

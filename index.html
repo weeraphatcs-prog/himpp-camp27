@@ -77,6 +77,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .loading{color:var(--muted);padding:20px 0}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tcard{align-content:start;background:var(--card);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:14px 16px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px 12px;align-items:center}
+.tcard .ic{grid-row:1/3;width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:20px}
+.tcard h3{font-size:16px;line-height:1.35}
+.tcard .ppl{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;background:var(--alt);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.chip.u{background:var(--tint);border-color:transparent;color:var(--blue)}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tgrid{gap:10px}.tcard{grid-template-columns:30px minmax(0,1fr);gap:8px 8px;padding:12px}.tcard .ic{grid-row:auto;width:30px;height:30px;font-size:15px}.tcard .ppl{grid-column:1/-1}.tcard h3{font-size:15px}.chip{font-size:13px;padding:2px 8px}}
+.decide{background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;display:grid;gap:4px}
+.decide h3{color:#fff;font-size:26px}.decide .badge{justify-self:start}
+.dloc{color:#c9d6f2;font-size:15px}.dnum{font:700 44px/1.15 'Kanit',sans-serif;color:var(--teal);margin-top:6px}.dnum small{font:400 16px 'Sarabun',sans-serif;color:#c9d6f2}
+.dsub{color:#e2e8f0;font-size:15px}
+details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
 /* venue */
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .vcard{background:var(--card);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:18px;border-top:5px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -104,11 +118,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <header class="top">
   <div class="kick">HIM Phuping NEW YEAR CAMP 2027</div>
   <h1>ค่ายปีใหม่ 2027</h1>
-  <div class="meta" id="meta">ศุกร์ 8 – เสาร์ 9 ม.ค. 2027 · จ.เชียงใหม่</div>
+  <div class="meta" id="meta">ศุกร์ 8 – เสาร์ 9 ม.ค. 2027 · ภูอิงฟ้า รีสอร์ท อ.แม่ริม</div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="overview" aria-selected="true">ภาพรวม</button>
     <button role="tab" data-t="register" aria-selected="false">ลงทะเบียน</button>
     <button role="tab" data-t="program" aria-selected="false">โปรแกรม</button>
+    <button role="tab" data-t="team" aria-selected="false">ทีมงาน</button>
     <button role="tab" data-t="venue" aria-selected="false">สถานที่</button>
     <button role="tab" data-t="calc" aria-selected="false">ประมาณการ</button>
     <button role="tab" data-t="rooms" aria-selected="false">ห้องพัก</button>
@@ -152,72 +167,63 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
   <section id="program" hidden><div class="loading">กำลังโหลด…</div></section>
-  <section id="venue" hidden>
-    <div class="h2row" style="margin-top:4px"><h2>เทียบสถานที่</h2><span class="muted">อัปเดต 13 ธ.ค. 2026 · คิดที่ 70 คน · ตัวเลขเป็นค่าประมาณ</span></div>
-    <div class="vgrid">
-      <article class="vcard main">
-        <span class="badge b-ok" style="align-self:flex-start">ดีลแล้ว · ทางหลัก</span>
-        <h3>บ้านกอปรสุข แคมป์ปิ้ง</h3>
-        <div class="loc">ต.โหล่งขอด อ.พร้าว · ~60 กม.</div>
-        <div class="vbig">~570 <small>บาท/คน (Plan A)</small></div>
-        <div class="muted">รวม ~39,600 บาท · Plan B ~470 บาท/คน</div>
-        <div class="lbl">จุดเด่น</div>
-        <ul class="pro"><li>ถูกที่สุด ดีลเหมาลานแล้ว 6,000 บาท</li><li>ใช้อาคารทำกิจกรรมฟรี</li><li>บ้าน 4 หลังสำหรับครอบครัว/ผู้สูงอายุ</li><li>อยู่ต่อได้ถึงหลัง 16:00</li></ul>
-        <div class="lbl">ข้อควรระวัง</div>
-        <ul class="con"><li>ไกลที่สุด</li><li>ต้องเช่าเต็นท์เอง (กำลังต่อรองร้าน)</li><li>ห้องน้ำจำกัด อาบ 4 + ส้วม 2 ต่อฝั่ง</li><li>จอดรถ ~20 คัน รถเข้าลานไม่ได้</li></ul>
-      </article>
-      <article class="vcard old">
-        <span class="badge b-no" style="align-self:flex-start">ค่ายปี 2026 · ตัวเทียบ</span>
-        <h3>ภูอิงฟ้า รีสอร์ท</h3>
-        <div class="loc">อ.แม่ริม โซนม่อนแจ่ม</div>
-        <div class="vbig">~800 <small>บาท/คน (จ่ายจริงปีที่แล้ว)</small></div>
-        <div class="muted">ปี 2026: 55 คน รวม 43,972 บาท · ถ้า 70 คน ~56,000</div>
-        <div class="lbl">จุดเด่น</div>
-        <ul class="pro"><li>เคยใช้แล้ว รู้ระบบ</li><li>ห้องพัก + ร้านอาหารในตัว</li></ul>
-        <div class="lbl">ข้อควรระวัง</div>
-        <ul class="con"><li>ปีที่แล้วค่าสมัครไม่พอ ใช้งบกลาง 11,000 + สำรอง 2,609</li><li>ยังไม่ได้ขอราคาปี 2027</li></ul>
-      </article>
-      <article class="vcard new">
-        <span class="badge b-wait" style="align-self:flex-start">ข้อเสนอใหม่ · รอใบเสนอราคา</span>
-        <h3>วังธาร รีสอร์ท</h3>
-        <div class="loc">ต.ลวงเหนือ อ.ดอยสะเก็ด (แม่กวง) · ~26 กม.</div>
-        <div class="vbig">~950–1,100 <small>บาท/คน</small></div>
-        <div class="muted">รวม ~67,000–77,000 บาท · เอกสารระบุ 600–1,200</div>
-        <div class="lbl">จุดเด่น</div>
-        <ul class="pro"><li>ใกล้เมืองที่สุด</li><li>ห้องพักคู่ + เรือนพักรวม ไม่ต้องจัดเต็นท์</li><li>ห้องประชุมใหญ่ + ห้องย่อย ลานหญ้า สระว่ายน้ำ</li><li>อาหารจัดเลี้ยงในตัว (เริ่ม 250 บาท/คน)</li></ul>
-        <div class="lbl">ข้อควรระวัง</div>
-        <ul class="con"><li>แพงที่สุด ราคายังเป็นค่าประมาณ</li><li>เช็กเอาท์ 12:00 ต้องขอต่อเวลาถ้ามีกิจกรรมบ่าย</li><li>รูปในเอกสารเป็นภาพตัวอย่าง ควรขอรูปจริงหรือไปดูสถานที่</li></ul>
-      </article>
-    </div>
-
-    <div class="h2row"><h2>ตารางเทียบ</h2></div>
-    <div class="card scroll"><table class="vtbl">
-      <thead><tr><th>หัวข้อ</th><th>บ้านกอปรสุข</th><th>ภูอิงฟ้า (2026)</th><th>วังธาร</th></tr></thead>
-      <tbody>
-        <tr><td>ระยะทาง</td><td>~60 กม. ไกลสุด</td><td>แม่ริม</td><td>~26 กม. ใกล้สุด</td></tr>
-        <tr><td>ที่นอน</td><td>บ้าน 4 หลัง (23 คน) + เต็นท์เช่า</td><td>ห้องพัก</td><td>ห้องคู่ + เรือนพักรวม</td></tr>
-        <tr><td>พื้นที่กิจกรรม</td><td>อาคาร (ฟรี) + ลาน</td><td>ห้องจัดงาน</td><td>ห้องประชุม 100 คน + ลานหญ้า</td></tr>
-        <tr><td>อาหาร</td><td>จัดเอง ~180 บาท/คน (4 มื้อ)</td><td>ร้านในรีสอร์ท</td><td>จัดเลี้ยง เริ่ม 250 บาท/คน</td></tr>
-        <tr><td>เวลาใช้สถานที่</td><td>ถึงหลัง 16:00 ได้</td><td>–</td><td>เข้า 13:00 · ออก 12:00</td></tr>
-        <tr><td>ต่อหัว</td><td><b>~570</b> (A) · ~470 (B)</td><td><b>~800</b></td><td><b>~950–1,100</b></td></tr>
-        <tr><td>รวม 70 คน</td><td>~39,600 (A) · ~32,400 (B)</td><td>~56,000</td><td>~67,000–77,000</td></tr>
-        <tr><td>สถานะ</td><td>ดีลแล้ว</td><td>ยังไม่ได้ขอราคา</td><td>รอใบเสนอราคา · 081-021-8080</td></tr>
-      </tbody>
-    </table></div>
-    <p class="muted">กอปรสุขคิดจากหน้าประมาณการ (ยังไม่บวกสำรอง 10%) · วังธารคิดจากห้อง ~650 บาท/ห้อง พัก 3 คน + อาหาร 3 มื้อ ยังไม่รวมห้องประชุม · ภูอิงฟ้าคิดจากราคาปีที่แล้ว</p>
-
-    <div class="h2row"><h2>ข้อเสนอ</h2></div>
-    <div class="card">
-      <ol class="prop">
-        <li><div><b>ทางหลัก: บ้านกอปรสุข</b> ถูกกว่าวังธารราว 27,000–37,000 บาทที่ 70 คน และดีลจบแล้ว ค่าสมัครขั้นต่ำ ~630 บาท (Plan A รวมสำรอง)</div></li>
-        <li><div><b>ทางสำรอง: วังธาร</b> เหมาะถ้าทีมเน้นความสะดวกของครอบครัวและผู้สูงอายุ หรือเรื่องเต็นท์ไม่ลงตัว ค่าสมัครจะอยู่ราว 1,000 บาท หรือต้องใช้งบกลางช่วย</div></li>
-        <li><div><b>ขั้นต่อไป:</b> ขอใบเสนอราคาจริงจากวังธาร (ราคาต่อห้องหรือต่อคน, แพ็กเกจอาหาร 3 มื้อ + ห้องประชุม 70 คน, ว่าง 8–9 ม.ค., รูปสถานที่จริง) แล้วให้ทีมตัดสินใจในการประชุมครั้งถัดไป</div></li>
-      </ol>
-      <p style="margin:14px 0 4px"><button class="btn" type="button" data-go="calc">ลองปรับตัวเลขในหน้าประมาณการ</button></p>
+  <section id="team" hidden>
+    <div class="h2row" style="margin-top:4px"><h2>ผู้รับผิดชอบแต่ละฝ่าย</h2><span class="muted">12 ฝ่าย · มีคำถามเรื่องไหน ติดต่อฝ่ายนั้นได้เลย</span></div>
+    <div class="tgrid">
+      <article class="tcard"><span class="ic" aria-hidden="true">🏕</span><h3>สถานที่ / สวัสดิการ</h3><div class="ppl"><span class="chip">โหน่ง</span><span class="chip">ชัย</span><span class="chip">ออมสิน</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🩹</span><h3>ปฐมพยาบาล</h3><div class="ppl"><span class="chip">ปริม</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🚐</span><h3>รถ / ความปลอดภัย</h3><div class="ppl"><span class="chip">หนุ่ม</span><span class="chip">ไม้</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🍲</span><h3>อาหาร</h3><div class="ppl"><span class="chip">อุ๊</span><span class="chip u">หน่วย NF</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">📝</span><h3>ทะเบียน</h3><div class="ppl"><span class="chip">มิลค์ (เยาวลักษณ์)</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">💰</span><h3>การเงิน</h3><div class="ppl"><span class="chip">ก้อย</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">📋</span><h3>โปรแกรม</h3><div class="ppl"><span class="chip">เดียร์</span><span class="chip">เบ๊น</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">👥</span><h3>กลุ่มย่อย</h3><div class="ppl"><span class="chip u">หัวหน้ากลุ่มทุกกลุ่ม</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🎤</span><h3>MC</h3><div class="ppl"><span class="chip">ช้าง</span><span class="chip">อั๋น</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🎉</span><h3>นันทนาการ</h3><div class="ppl"><span class="chip">ไปป์</span><span class="chip">ยีนส์</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">📸</span><h3>มีเดีย</h3><div class="ppl"><span class="chip">เฟรน</span><span class="chip">ฝนดาว</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🎸</span><h3>นมัสการ</h3><div class="ppl"><span class="chip">ปราบ</span></div></article>
     </div>
   </section>
+  <section id="venue" hidden>
+    <div class="h2row" style="margin-top:4px"><h2>สถานที่ค่าย</h2><span class="muted">สรุปแล้ว 14 ธ.ค. 2026</span></div>
+    <div class="decide">
+      <span class="badge b-ok">สรุปแล้ว</span>
+      <h3>ภูอิงฟ้า รีสอร์ท</h3>
+      <div class="dloc">อ.แม่ริม โซนม่อนแจ่ม · ศุกร์ 8 – เสาร์ 9 ม.ค. 2027</div>
+      <div class="dnum">580 <small>บาท/คน</small></div>
+      <div class="dsub">แพ็กเกจรวมห้องพัก + อาหาร 1 มื้อ</div>
+      <div class="dsub">รวมอาหารมื้ออื่น ของว่าง อุปกรณ์แล้ว ประมาณ <b>740 บาท/คน</b> (70 คน ≈ 51,800 บาท) · ปีที่แล้ว ~800 บาท/คน</div>
+      <div style="margin-top:10px"><button class="btn" type="button" data-go="calc">ดูหน้าประมาณการ</button></div>
+    </div>
+
+    <div class="h2row"><h2>สิ่งที่ต้องทำต่อ</h2></div>
+    <div class="card">
+      <ol class="prop">
+        <li><div><b>ยืนยันกับภูอิงฟ้า</b> อาหาร 1 มื้อที่รวมคือมื้อไหน, ห้องจัดกิจกรรม, เด็กคิดราคาอย่างไร, มัดจำ และวันสุดท้ายที่ยืนยันจำนวนคน</div></li>
+        <li><div><b>ฝ่ายอาหาร</b> วางแผนมื้อที่เหลือและของว่าง (รีสอร์ทไม่จัดชา กาแฟ)</div></li>
+        <li><div><b>แจ้งบ้านกอปรสุข</b> ว่าปีนี้ไม่ได้ใช้ ขอบคุณที่ให้ราคา</div></li>
+        <li><div><b>แจ้งร้านเช่าเต็นท์ CM-Camping</b> ยกเลิกการจอง (ถ้าโอนมัดจำแล้ว ขอคืนหรือขอเก็บไว้ใช้ครั้งหน้า)</div></li>
+        <li><div><b>ปรับค่าลงทะเบียนและประกาศ</b> ตามราคาใหม่ แจ้งหัวหน้า LG ให้สมาชิกยืนยันการเข้าร่วม</div></li>
+      </ol>
+    </div>
+
+    <details class="card past">
+      <summary><b>ทางเลือกที่เคยเทียบ</b> <span class="muted">บ้านกอปรสุข · วังธาร</span></summary>
+      <div class="scroll" style="margin-top:10px"><table class="vtbl">
+        <thead><tr><th>หัวข้อ</th><th>ภูอิงฟ้า ✓</th><th>บ้านกอปรสุข</th><th>วังธาร</th></tr></thead>
+        <tbody>
+          <tr><td>ที่ตั้ง</td><td>แม่ริม</td><td>พร้าว ~60 กม.</td><td>ดอยสะเก็ด ~26 กม.</td></tr>
+          <tr><td>ที่นอน</td><td>ห้องพัก</td><td>บ้าน 4 หลัง + เต็นท์เช่า</td><td>ห้องคู่ + เรือนพักรวม</td></tr>
+          <tr><td>ต่อหัว (รวมอาหาร)</td><td><b>~740</b> (แพ็กเกจ 580)</td><td>~570 (อาหารทำเอง)</td><td>~950–1,100 (ประมาณ)</td></tr>
+          <tr><td>รวม 70 คน</td><td>~51,800</td><td>~39,600</td><td>~67,000–77,000</td></tr>
+          <tr><td>สถานะ</td><td>เลือกแล้ว</td><td>ไม่ได้ใช้</td><td>ไม่ได้ใช้</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">ภูอิงฟ้าแพงกว่ากอปรสุขราว 170 บาท/คนเมื่อรวมอาหาร แต่ได้ห้องพัก ไม่ต้องจัดเต็นท์และขนของไกล</p>
+    </details>
+  </section>
   <section id="calc" hidden>
-    <div class="h2row" style="margin-top:4px"><h2>ประมาณการค่าค่าย</h2><a class="muted" href="calc.html" target="_blank" rel="noopener">เปิดเต็มจอ ↗</a></div>
+    <div class="h2row" style="margin-top:4px"><h2>ประมาณการค่าค่าย</h2><span class="muted">ภูอิงฟ้า รีสอร์ท 580 บาท/คน + มื้ออื่น</span><a class="muted" href="calc.html" target="_blank" rel="noopener">เปิดเต็มจอ ↗</a></div>
     <iframe id="calcFrame" class="calcframe" title="ประมาณการค่าค่ายปีใหม่ 2027"></iframe>
   </section>
   <section id="rooms" hidden></section>
