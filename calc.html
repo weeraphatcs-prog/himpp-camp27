@@ -69,26 +69,45 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 @media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 100px}.house{grid-template-columns:auto minmax(0,1fr) 56px 80px}.hhead{grid-template-columns:auto minmax(0,1fr) 56px 80px}.bar{grid-template-columns:84px minmax(0,1fr) 80px}}
 .meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.chk input[type=radio]{width:20px;height:20px}
 .row.incl label{color:var(--muted);text-decoration:line-through}.row.incl input{opacity:.5}
+.src{display:grid;grid-template-columns:auto minmax(0,1fr) 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.src:last-child{border-bottom:0}.src .who{font-size:15px}.src .who small{display:block;color:var(--muted);font-size:13px}
+.src .amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+input[type=text],select{width:100%;font:inherit;font-size:16px;padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink)}
+.hero select{background:#fff;color:#051650;border:0;margin-top:4px}
+.hero .from{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.hero .from label{color:#e1e8fb;font-size:15px}
+tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
+tr.sub td{color:var(--muted)}
+.src .cb{width:22px;height:22px;accent-color:var(--navy)}
+@media(max-width:420px){.src{grid-template-columns:auto minmax(0,1fr) 90px}}
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="./#venue" target="_top">← หน้าหลักค่าย</a>
   <h1>ประมาณการค่าค่ายปีใหม่ 2027</h1>
-  <p>ภูอิงฟ้า รีสอร์ท · 8–9 ม.ค. 2027 · แก้ตัวเลขช่องไหนก็ได้ ผลคำนวณใหม่ทันที</p>
+  <p>ภูอิงฟ้า รีสอร์ท · 8–9 ม.ค. 2027 · รายจ่าย รายรับ และแหล่งเงินช่วย · แก้ตัวเลขช่องไหนก็ได้ ผลคำนวณใหม่ทันที</p>
 </header>
 <main>
 <div class="in">
   <section class="card">
     <h2>จำนวนคน</h2>
-    <div class="row"><label for="n">ผู้ร่วมค่ายทั้งหมด<small>รวมเด็ก</small></label><input id="n" type="number" min="1" step="1"></div>
-    <div class="row"><label for="free">เด็กที่ไม่เก็บค่าสมัคร<small>ยังคิดค่าที่พักและอาหาร</small></label><input id="free" type="number" min="0" step="1"></div>
-    <div class="row"><label for="vfree">เด็กที่รีสอร์ทไม่คิดเงิน<small>ถ้ารีสอร์ทให้ฟรี ใส่จำนวน</small></label><input id="vfree" type="number" min="0" step="1"></div>
+    <div class="row"><label for="nA">ผู้ใหญ่ (13 ปีขึ้นไป)</label><input id="nA" type="number" min="0" step="1"></div>
+    <div class="row"><label for="nK">เด็กไม่เกิน 12 ปี</label><input id="nK" type="number" min="0" step="1"></div>
+    <div class="row"><label for="ex">ผู้ใหญ่ที่ได้ยกเว้นค่าสมัคร<small>ทุน / ยกเว้น</small></label><input id="ex" type="number" min="0" step="1"></div>
   </section>
   <section class="card">
-    <h2>แพ็กเกจรีสอร์ท</h2>
-    <div class="row"><label for="pkg">ราคาต่อคน<small>รวมห้องพัก + อาหาร 1 มื้อ</small></label><input id="pkg" type="number" min="0" step="10"></div>
-    <div class="row"><label for="other">ค่าใช้จ่ายคงที่อื่น<small>เช่น ห้องกิจกรรม เครื่องเสียง ป้าย ของรางวัล</small></label><input id="other" type="number" min="0" step="100"></div>
+    <h2>ค่าลงทะเบียน (บาท/คน)</h2>
+    <div class="row"><label for="feeA">ผู้ใหญ่</label><input id="feeA" type="number" min="0" step="1"></div>
+    <div class="row"><label for="feeK">เด็กไม่เกิน 12 ปี</label><input id="feeK" type="number" min="0" step="1"></div>
+  </section>
+  <section class="card">
+    <h2>รีสอร์ท</h2>
+    <div class="row"><label for="pkg">แพ็กเกจผู้ใหญ่ (บาท/คน)<small>รวมห้องพัก + อาหาร 1 มื้อ</small></label><input id="pkg" type="number" min="0" step="10"></div>
+    <div class="row"><label for="pkgK">แพ็กเกจเด็ก (บาท/คน)<small>ใส่ 0 ถ้ารีสอร์ทไม่คิดเงินเด็ก</small></label><input id="pkgK" type="number" min="0" step="10"></div>
+    <div class="row"><label for="hall">ค่าห้องประชุม (บาท)</label><input id="hall" type="number" min="0" step="100"></div>
+    <div class="row"><label for="kit">ค่าอุปกรณ์ครัว (บาท)</label><input id="kit" type="number" min="0" step="100"></div>
+    <div class="row"><label for="disc">ส่วนลดจากรีสอร์ท (บาท)</label><input id="disc" type="number" min="0" step="100"></div>
     <p class="note" style="margin:10px 0 2px">มื้อที่รวมในแพ็กเกจ (รอยืนยันกับรีสอร์ท)</p>
     <div class="meals" role="radiogroup" aria-label="มื้อที่รวมในแพ็กเกจ">
       <label class="chk"><input type="radio" name="inc" value="fDin"> เย็นวันศุกร์</label>
@@ -103,34 +122,36 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
     <div class="row"><label for="fLate">มื้อดึก</label><input id="fLate" type="number" min="0" step="5"></div>
     <div class="row"><label for="fBf">มื้อเช้า</label><input id="fBf" type="number" min="0" step="5"></div>
     <div class="row"><label for="fLun">มื้อเที่ยง</label><input id="fLun" type="number" min="0" step="5"></div>
-    <div class="row"><label for="fSnk">กาแฟ ของว่าง น้ำดื่ม<small>รีสอร์ทไม่จัดให้ เตรียมเอง</small></label><input id="fSnk" type="number" min="0" step="5"></div>
+    <div class="row"><label for="fSnk">กาแฟ ของว่าง น้ำดื่ม</label><input id="fSnk" type="number" min="0" step="5"></div>
     <div class="row"><label for="sup">อุปกรณ์ ป้ายชื่อ ยา</label><input id="sup" type="number" min="0" step="5"></div>
-    <p class="note">มื้อที่รีสอร์ทรวมให้ จะไม่ถูกนับซ้ำ</p>
-  </section>
-  <section class="card">
-    <h2>การเดินทางและสำรอง</h2>
-    <label class="chk"><input id="fuelOn" type="checkbox"> รวมค่าน้ำมันรถในค่าสมัคร</label>
+    <div class="row"><label for="other">ค่าใช้จ่ายคงที่อื่น (บาท)<small>เครื่องเสียง ป้าย ของรางวัล</small></label><input id="other" type="number" min="0" step="100"></div>
+    <label class="chk"><input id="fuelOn" type="checkbox"> รวมค่าน้ำมันรถ</label>
     <div class="row"><label for="fuel">ค่าน้ำมัน (บาท/คน)</label><input id="fuel" type="number" min="0" step="10"></div>
     <div class="row"><label for="buf">เผื่อสำรอง (%)</label><input id="buf" type="number" min="0" max="50" step="1"></div>
+  </section>
+  <section class="card">
+    <h2>แหล่งเงินช่วย</h2>
+    <div class="src"><input id="cenOn" type="checkbox" class="cb" aria-label="ใช้เงินส่วนกลาง"><div class="who"><b>คริสตจักรส่วนกลางฮิมเชียงใหม่</b><small>ค่าห้องประชุม + ค่าอุปกรณ์ครัว</small></div><div class="amt" id="cenAmt">0</div></div>
+    <div class="src"><input id="savOn" type="checkbox" class="cb" aria-label="ใช้เงินสะสม"><div class="who"><b>เงินสะสมฮิมภูพิงค์</b><small>ค่าอาหารมื้ออื่น + ของว่าง</small></div><div class="amt" id="savAmt">0</div></div>
+    <div class="row"><label for="savCap">วงเงินสะสมที่ใช้ได้สูงสุด (บาท)<small>ใส่ 0 = เบิกได้เต็มค่าอาหาร</small></label><input id="savCap" type="number" min="0" step="500"></div>
+    <div class="row"><label for="othName">แหล่งอื่น (ชื่อ)</label><input id="othName" type="text" placeholder="เช่น ถวายพิเศษ"></div>
+    <div class="row"><label for="othAmt">แหล่งอื่น (บาท)</label><input id="othAmt" type="number" min="0" step="500"></div>
   </section>
   <div class="btns"><button class="ghost" id="reset" type="button">คืนค่าเริ่มต้น</button></div>
 </div>
 
 <div class="out">
   <section class="hero" aria-live="polite">
-    <div class="l">ค่าสมัครขั้นต่ำ (เท่ากันทุกคนที่จ่าย) รวมเผื่อสำรอง</div>
-    <div class="big" id="minFee">0 <span>บาท</span></div>
+    <div class="l" id="resL">ส่วนที่ยังขาด</div>
+    <div class="big" id="gap">0 <span>บาท</span></div>
     <div class="sub">
-      <span>ไม่รวมสำรอง <b id="minRaw">0</b></span>
-      <span>ค่าใช้จ่ายรวม <b id="total">0</b></span>
-      <span>ต่อคน <b id="pp">0</b></span>
+      <span>รายจ่าย <b id="tCost">0</b></span>
+      <span>ค่าสมัคร <b id="tFee">0</b></span>
+      <span>แหล่งช่วย + ส่วนลด <b id="tAid">0</b></span>
     </div>
-    <div class="fee">
-      <label for="fee">ถ้าเก็บค่าสมัครคนละ (บาท)</label>
-      <input id="fee" type="number" min="0" step="10">
-    </div>
-    <div class="res" id="res"></div>
-    <div class="sub" id="be"></div>
+    <div class="from" id="fromBox"><label for="from">เบิกส่วนที่ขาดจาก</label>
+      <select id="from"><option>เงินสะสมฮิมภูพิงค์</option><option>คริสตจักรส่วนกลางฮิมเชียงใหม่</option><option>ถวายพิเศษ / ระดมทุน</option><option>ปรับค่าลงทะเบียน</option></select></div>
+    <div class="sub" id="bufLine"></div>
   </section>
 
   <section class="card" style="margin-top:16px">
@@ -139,9 +160,15 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   </section>
 
   <section class="card">
-    <h2>ค่าสมัครขั้นต่ำตามจำนวนคน</h2>
-    <div class="scroll"><table><thead><tr><th>คน</th><th>ค่าใช้จ่ายรวม</th><th>ขั้นต่ำ/คน</th><th>รวมสำรอง</th><th>ที่ค่าสมัครที่กรอก</th></tr></thead><tbody id="tbl"></tbody></table></div>
-    <p class="note">ตารางใช้สัดส่วนเด็กฟรีตามช่องกรอก · ปีที่แล้ว (ภูอิงฟ้า 55 คน) จ่ายจริง ~800 บาท/คน</p>
+    <h2>รายรับและแหล่งเงิน</h2>
+    <div class="scroll"><table><thead><tr><th>รายการ</th><th>บาท</th></tr></thead><tbody id="inc"></tbody></table></div>
+    <p class="note" id="incNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>ตามจำนวนคน</h2>
+    <div class="scroll"><table><thead><tr><th>คน</th><th>รายจ่าย</th><th>ค่าสมัคร</th><th>แหล่งช่วย</th><th>ผลต่าง</th></tr></thead><tbody id="tbl"></tbody></table></div>
+    <p class="note">สัดส่วนผู้ใหญ่ เด็ก และผู้ได้ยกเว้น คิดตามช่องกรอก · ปีที่แล้ว (55 คน) จ่ายจริง ~800 บาท/คน</p>
   </section>
   <div class="btns"><button id="copy" type="button">คัดลอกสรุป</button></div>
   <p class="note" id="copied" role="status"></p>
@@ -150,71 +177,98 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 <script>
 if (window.self !== window.top) { document.documentElement.classList.add('embed'); document.documentElement.dataset.theme = 'light'; }
 {
-const D = {n:70, free:0, vfree:0, pkg:580, other:0, inc:'fBf', fDin:0, fLate:40, fBf:50, fLun:60, fSnk:30, sup:30, fuelOn:false, fuel:60, buf:10, fee:800};
-const KEY = 'camp27calc3';
+const D = {nA:60, nK:10, ex:0, feeA:499, feeK:150, pkg:580, pkgK:580, hall:0, kit:0, disc:0, inc:'fBf', fDin:0, fLate:40, fBf:50, fLun:60, fSnk:30, sup:30, other:0, fuelOn:false, fuel:60, buf:10, cenOn:true, savOn:true, savCap:0, othName:'', othAmt:0, from:'เงินสะสมฮิมภูพิงค์'};
+const KEY = 'camp27calc4';
 let S;
 try { S = Object.assign({}, D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { S = Object.assign({}, D); }
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('th-TH');
-const NUMS = ['n','free','vfree','pkg','other','fDin','fLate','fBf','fLun','fSnk','sup','fuel','buf','fee'];
+const NUMS = ['nA','nK','ex','feeA','feeK','pkg','pkgK','hall','kit','disc','fDin','fLate','fBf','fLun','fSnk','sup','other','fuel','buf','savCap','othAmt'];
+const CHKS = ['fuelOn','cenOn','savOn'];
 const MEALS = ['fDin','fLate','fBf','fLun'];
 const MNAME = {fDin:'เย็นวันศุกร์', fLate:'มื้อดึก', fBf:'เช้าวันเสาร์', fLun:'เที่ยงวันเสาร์'};
 
 function fill(){
   NUMS.forEach(k => $(k).value = S[k]);
-  $('fuelOn').checked = S.fuelOn;
+  CHKS.forEach(k => $(k).checked = S[k]);
+  $('othName').value = S.othName; $('from').value = S.from;
   document.querySelectorAll('[name=inc]').forEach(r => r.checked = r.value === S.inc);
-  MEALS.forEach(k => { const inp = $(k); const on = k === S.inc; inp.disabled = on; inp.closest('.row').classList.toggle('incl', on); });
+  MEALS.forEach(k => { const on = k === S.inc; $(k).disabled = on; $(k).closest('.row').classList.toggle('incl', on); });
 }
-
-function calc(n, s){
-  n = Math.max(1, n);
-  const free = Math.min(+s.free || 0, n);
-  const vfree = Math.min(+s.vfree || 0, n);
-  const venue = (+s.pkg || 0) * (n - vfree);
-  const meals = MEALS.filter(k => k !== s.inc).reduce((a, k) => a + (+s[k] || 0), 0) + (+s.fSnk || 0);
-  const food = meals * n;
+function calc(s){
+  const nA = Math.max(0, +s.nA || 0), nK = Math.max(0, +s.nK || 0), n = nA + nK;
+  const ex = Math.min(+s.ex || 0, nA);
+  const venue = (+s.pkg || 0) * nA + (+s.pkgK || 0) * nK;
+  const hall = +s.hall || 0, kit = +s.kit || 0;
+  const perFood = MEALS.filter(k => k !== s.inc).reduce((a, k) => a + (+s[k] || 0), 0) + (+s.fSnk || 0);
+  const food = perFood * n;
   const sup = (+s.sup || 0) * n;
   const fuel = s.fuelOn ? (+s.fuel || 0) * n : 0;
   const other = +s.other || 0;
-  const total = venue + food + sup + fuel + other;
-  const payers = Math.max(1, n - free);
-  const raw = total / payers;
-  const withBuf = raw * (1 + (+s.buf || 0) / 100);
-  return {n, payers, total, minRaw: Math.ceil(raw / 10) * 10, minFee: Math.ceil(withBuf / 10) * 10,
-    parts: [['ที่พัก+1 มื้อ', venue, '#0a2472'], ['อาหารมื้ออื่น', food, '#06d6a0'], ['อุปกรณ์', sup, '#48cae4'], ['น้ำมันรถ', fuel, '#64748b'], ['คงที่อื่น', other, '#94a3b8']].filter(p => p[1] > 0)};
+  const cost = venue + hall + kit + food + sup + fuel + other;
+  const feeA = (+s.feeA || 0) * (nA - ex), feeK = (+s.feeK || 0) * nK, fee = feeA + feeK;
+  const disc = Math.min(+s.disc || 0, venue);
+  const cen = s.cenOn ? hall + kit : 0;
+  const cap = +s.savCap || 0;
+  const sav = s.savOn ? (cap > 0 ? Math.min(cap, food) : food) : 0;
+  const oth = +s.othAmt || 0;
+  const aid = disc + cen + sav + oth;
+  const diff = fee + aid - cost;
+  const bufAmt = cost * (+s.buf || 0) / 100;
+  return {n, nA, nK, ex, venue, hall, kit, food, sup, fuel, other, cost, feeA, feeK, fee, disc, cen, sav, oth, aid, diff, bufAmt,
+    parts: [['ที่พัก + 1 มื้อ', venue, '#0a2472'], ['ห้องประชุม', hall, '#2563eb'], ['อุปกรณ์ครัว', kit, '#48cae4'], ['อาหารมื้ออื่น', food, '#06d6a0'], ['อุปกรณ์', sup, '#94a3b8'], ['น้ำมันรถ', fuel, '#64748b'], ['คงที่อื่น', other, '#cbd5e1']].filter(p => p[1] > 0)};
 }
-function scaled(k){ const base = Math.max(1, +S.n); return Object.assign({}, S, {free: Math.round((+S.free || 0) * k / base), vfree: Math.round((+S.vfree || 0) * k / base)}); }
-
+function scaled(k){
+  const base = Math.max(1, (+S.nA || 0) + (+S.nK || 0));
+  const nK = Math.round((+S.nK || 0) * k / base);
+  return Object.assign({}, S, {nA: k - nK, nK, ex: Math.round((+S.ex || 0) * k / base)});
+}
 function render(){
-  const r = calc(+S.n, S);
-  $('minFee').innerHTML = fmt(r.minFee) + ' <span>บาท</span>';
-  $('minRaw').textContent = fmt(r.minRaw) + ' บาท';
-  $('total').textContent = fmt(r.total) + ' บาท';
-  $('pp').textContent = fmt(r.total / r.n) + ' บาท';
-  const fee = +S.fee || 0, diff = fee * r.payers - r.total;
-  const res = $('res');
-  res.className = 'res ' + (diff >= 0 ? 'good' : 'bad');
-  res.textContent = fee ? (diff >= 0 ? `เก็บ ${fmt(fee)} บาท เหลือ ${fmt(diff)} บาท` : `เก็บ ${fmt(fee)} บาท ขาด ${fmt(-diff)} บาท`) : '';
-  $('be').textContent = `รีสอร์ทรวมมื้อ${MNAME[S.inc]} · คนที่จ่ายค่าสมัคร ${fmt(r.payers)} คน`;
+  const r = calc(S);
+  const short = r.diff < 0;
+  $('resL').textContent = short ? 'ส่วนที่ยังขาด' : 'เงินเหลือ';
+  $('gap').innerHTML = fmt(Math.abs(r.diff)) + ' <span>บาท</span>';
+  $('gap').style.color = short ? '#ffd0d0' : '#fff';
+  $('fromBox').hidden = !short;
+  $('tCost').textContent = fmt(r.cost); $('tFee').textContent = fmt(r.fee); $('tAid').textContent = fmt(r.aid);
+  const d2 = r.diff - r.bufAmt;
+  $('bufLine').textContent = S.buf ? `ถ้าเผื่อสำรอง ${S.buf}% (${fmt(r.bufAmt)} บาท) จะ${d2 < 0 ? 'ขาด ' + fmt(-d2) : 'เหลือ ' + fmt(d2)} บาท` : '';
+  $('cenAmt').textContent = fmt(S.cenOn ? r.hall + r.kit : 0);
+  $('savAmt').textContent = fmt(r.sav);
   const max = Math.max(...r.parts.map(p => p[1]), 1);
-  $('bars').innerHTML = r.parts.map(p => `<div class="bar"><span>${p[0]}</span><div class="track"><i style="width:${(p[1] / max * 100).toFixed(1)}%;background:${p[2]}"></i></div><span class="num">${fmt(p[1])}</span></div>`).join('') + `<div class="bar" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><b>รวม</b><span></span><b class="num">${fmt(r.total)}</b></div>`;
-  $('tbl').innerHTML = [50, 60, 70, 80].map(k => { const c = calc(k, scaled(k)); const d = fee * c.payers - c.total;
-    return `<tr><td>${k}</td><td>${fmt(c.total)}</td><td>${fmt(c.minRaw)}</td><td>${fmt(c.minFee)}</td><td class="${d >= 0 ? 'good' : 'bad'}">${fee ? (d >= 0 ? 'เหลือ ' : 'ขาด ') + fmt(Math.abs(d)) : '–'}</td></tr>`; }).join('');
+  $('bars').innerHTML = r.parts.map(p => `<div class="bar"><span>${p[0]}</span><div class="track"><i style="width:${(p[1] / max * 100).toFixed(1)}%;background:${p[2]}"></i></div><span class="num">${fmt(p[1])}</span></div>`).join('') + `<div class="bar" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><b>รวม</b><span></span><b class="num">${fmt(r.cost)}</b></div>`;
+  const rows = [
+    [`ค่าสมัครผู้ใหญ่ ${fmt(r.nA - r.ex)} × ${fmt(S.feeA)}`, r.feeA],
+    [`ค่าสมัครเด็ก ${fmt(r.nK)} × ${fmt(S.feeK)}`, r.feeK],
+    ['ส่วนลดจากรีสอร์ท', r.disc],
+    ['คริสตจักรส่วนกลางฮิมเชียงใหม่ (ห้องประชุม + อุปกรณ์ครัว)', r.cen],
+    ['เงินสะสมฮิมภูพิงค์ (ค่าอาหาร)', r.sav],
+    [(S.othName || 'แหล่งอื่น'), r.oth]];
+  $('inc').innerHTML = rows.filter(x => x[1] > 0 || x[0].startsWith('ค่าสมัคร')).map(x => `<tr><td>${x[0]}</td><td>${fmt(x[1])}</td></tr>`).join('')
+    + `<tr class="tot"><td>รวมรายรับ + แหล่งช่วย</td><td>${fmt(r.fee + r.aid)}</td></tr>`
+    + `<tr class="sub"><td>หักรายจ่ายรวม</td><td>${fmt(r.cost)}</td></tr>`
+    + `<tr class="tot"><td>${short ? 'ส่วนที่ขาด → เบิกจาก ' + S.from : 'เงินเหลือ'}</td><td class="${short ? 'bad' : 'good'}">${fmt(Math.abs(r.diff))}</td></tr>`;
+  $('incNote').textContent = S.savOn && +S.savCap > 0 && r.sav < r.food ? `เงินสะสมจำกัดวงเงิน ${fmt(S.savCap)} บาท ค่าอาหารส่วนที่เกิน ${fmt(r.food - r.sav)} บาท รวมอยู่ในส่วนที่ขาด` : '';
+  $('tbl').innerHTML = [50, 60, 70, 80].map(k => { const c = calc(scaled(k));
+    return `<tr><td>${k}</td><td>${fmt(c.cost)}</td><td>${fmt(c.fee)}</td><td>${fmt(c.aid)}</td><td class="${c.diff >= 0 ? 'good' : 'bad'}">${c.diff >= 0 ? 'เหลือ ' : 'ขาด '}${fmt(Math.abs(c.diff))}</td></tr>`; }).join('');
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
 }
-
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.name === 'inc') { S.inc = t.value; fill(); }
-  else if (t.id === 'fuelOn') S.fuelOn = t.checked;
+  else if (CHKS.includes(t.id)) S[t.id] = t.checked;
+  else if (t.id === 'othName' || t.id === 'from') S[t.id] = t.value;
   else if (NUMS.includes(t.id)) S[t.id] = Math.max(0, +t.value || 0);
   render();
 });
 $('reset').addEventListener('click', () => { S = Object.assign({}, D); fill(); render(); });
 $('copy').addEventListener('click', async () => {
-  const r = calc(+S.n, S);
-  const lines = [`ประมาณการค่าค่ายปีใหม่ 2027 · ภูอิงฟ้า รีสอร์ท (${S.n} คน)`, `แพ็กเกจ ${fmt(S.pkg)} บาท/คน รวมห้องพัก + มื้อ${MNAME[S.inc]}`, ...r.parts.map(p => `- ${p[0]}: ${fmt(p[1])} บาท`), `รวม ${fmt(r.total)} บาท`, `ค่าสมัครขั้นต่ำ ${fmt(r.minRaw)} บาท (รวมสำรอง ${S.buf}% = ${fmt(r.minFee)} บาท)`, S.fee ? $('res').textContent : ''].filter(Boolean);
+  const r = calc(S);
+  const lines = [`ประมาณการค่าค่ายปีใหม่ 2027 · ภูอิงฟ้า รีสอร์ท (ผู้ใหญ่ ${S.nA} · เด็ก ${S.nK})`,
+    `รายจ่ายรวม ${fmt(r.cost)} บาท`, ...r.parts.map(p => `- ${p[0]}: ${fmt(p[1])}`),
+    `รายรับค่าสมัคร ${fmt(r.fee)} บาท (ผู้ใหญ่ ${fmt(S.feeA)} / เด็ก ${fmt(S.feeK)})`,
+    r.disc ? `- ส่วนลดรีสอร์ท: ${fmt(r.disc)}` : '', r.cen ? `- คริสตจักรส่วนกลางฮิมเชียงใหม่: ${fmt(r.cen)}` : '', r.sav ? `- เงินสะสมฮิมภูพิงค์ (ค่าอาหาร): ${fmt(r.sav)}` : '', r.oth ? `- ${S.othName || 'แหล่งอื่น'}: ${fmt(r.oth)}` : '',
+    r.diff < 0 ? `ส่วนที่ขาด ${fmt(-r.diff)} บาท → เบิกจาก ${S.from}` : `เงินเหลือ ${fmt(r.diff)} บาท`].filter(Boolean);
   try { await navigator.clipboard.writeText(lines.join('\n')); $('copied').textContent = 'คัดลอกแล้ว วางในแชทได้เลย'; } catch(e) { $('copied').textContent = 'คัดลอกไม่ได้ในหน้านี้'; }
 });
 fill(); render();
