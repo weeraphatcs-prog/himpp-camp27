@@ -63,6 +63,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tg{display:flex;align-items:center;gap:6px;border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 10px;min-height:44px;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
 .tg[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
 .tg.cf[aria-pressed=true]{border-color:var(--ok);background:var(--ok)}
+.tg.no[aria-pressed=true]{border-color:#b91c1c;background:#b91c1c;color:#fff}
+.person.x{opacity:.75}.b-nogo{background:#fee2e2;color:#b91c1c}
+.f.nogo input{border-color:#b91c1c}
 .tg svg{width:18px;height:18px}
 .badge{font-size:12px;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .b-no{background:#f1f5f9;color:#475569}.b-wait{background:var(--warnbg);color:var(--warn)}.b-ok{background:var(--okbg);color:var(--ok)}.b-new{background:var(--tint);color:var(--blue)}
@@ -82,15 +85,30 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tcard .ic{grid-row:1/3;width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:20px}
 .tcard h3{font-size:16px;line-height:1.35}
 .tcard .ppl{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:14px;background:var(--alt);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.chip.u{background:var(--tint);border-color:transparent;color:var(--blue)}
+.tcard .chip{font-size:14px;background:var(--alt);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:2px 10px;white-space:nowrap;min-height:0;cursor:default}
+.tcard .chip.u{background:var(--tint);border-color:transparent;color:var(--blue)}
 @media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.tgrid{gap:10px}.tcard{grid-template-columns:30px minmax(0,1fr);gap:8px 8px;padding:12px}.tcard .ic{grid-row:auto;width:30px;height:30px;font-size:15px}.tcard .ppl{grid-column:1/-1}.tcard h3{font-size:15px}.chip{font-size:13px;padding:2px 8px}}
+@media(max-width:520px){.tgrid{gap:10px}.tcard{grid-template-columns:30px minmax(0,1fr);gap:8px 8px;padding:12px}.tcard .ic{grid-row:auto;width:30px;height:30px;font-size:15px}.tcard .ppl{grid-column:1/-1}.tcard h3{font-size:15px}.tcard .chip{font-size:13px;padding:2px 8px}}
 .decide{background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;display:grid;gap:4px}
 .decide h3{color:#fff;font-size:26px}.decide .badge{justify-self:start}
 .dloc{color:#c9d6f2;font-size:15px}.dnum{font:700 44px/1.15 'Kanit',sans-serif;color:var(--teal);margin-top:6px}.dnum small{font:400 16px 'Sarabun',sans-serif;color:#c9d6f2}
 .dsub{color:#e2e8f0;font-size:15px}
 details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
+/* report */
+#regApp [hidden]{display:none!important}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 18px;min-height:44px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.b-stay{background:#ede9fe;color:#5b21b6}.b-car{background:var(--tint);color:var(--blue)}
+.rtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.rtile{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:12px 14px}
+.rtile .l{font-size:14px;color:var(--muted)}.rtile .n{font:700 28px/1.2 'Kanit',sans-serif;color:var(--ink)}.rtile .s{font-size:13px;color:var(--muted)}
+.rtile.warn .n{color:var(--warn)}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.rhead h3{font-size:19px}
+.rep td,.rep th{white-space:nowrap}
+.grp td{background:var(--tint);font-weight:600;color:var(--ink)}
+@media(max-width:760px){.rtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* venue */
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .vcard{background:var(--card);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:18px;border-top:5px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -141,6 +159,7 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
       <p class="muted" id="gateMsg"></p>
     </div>
     <div id="regApp" hidden>
+      <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-view="list" aria-pressed="true">รายชื่อ</button><button type="button" data-view="report" aria-pressed="false">รายงาน &amp; Export</button></div>
       <div class="filters">
         <select id="fUnit" aria-label="หน่วย"></select>
         <select id="fLg" aria-label="LG"></select>
@@ -152,8 +171,10 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
         <button class="chip" data-v="confirm" aria-pressed="false">ยืนยันแล้ว</button>
         <button class="chip" data-v="unpaid" aria-pressed="false">ยืนยันแต่ยังไม่ตรวจเงิน</button>
         <button class="chip" data-v="new" aria-pressed="false">คนใหม่</button>
+        <button class="chip" data-v="nogo" aria-pressed="false">ไม่ไป</button>
       </div>
       <div class="lgsum" id="lgsum"></div>
+      <div id="report" hidden></div>
       <div id="list"></div>
       <div class="card" id="addCard">
         <h3>เพิ่มคนใหม่ใน <span id="addLg"></span></h3>
@@ -350,13 +371,104 @@ function visible() {
   return REGD.rows.filter(r => String(r.name).trim()).filter(r =>
     (!u || r.unit === u) && (!lg || r.lg === lg) &&
     (!q || (r.name + ' ' + r.nick).toLowerCase().includes(q)) &&
-    (chip === 'all' || (chip === 'intend' && r.intend) || (chip === 'confirm' && r.confirm) || (chip === 'new' && r.isNew) || (chip === 'unpaid' && r.confirm && r.pay !== 'ตรวจแล้ว' && r.pay !== 'ยกเว้น/ทุน')));
+    (chip === 'all' || (chip === 'intend' && r.intend) || (chip === 'confirm' && r.confirm) || (chip === 'new' && r.isNew) || (chip === 'nogo' && isNo(r)) || (chip === 'unpaid' && r.confirm && r.pay !== 'ตรวจแล้ว' && r.pay !== 'ยกเว้น/ทุน')));
 }
+
+const isNo = r => /^ไม่ไป/.test(String(r.note || ''));
+const noReason = r => String(r.note || '').replace(/^ไม่ไป\s*[:：]?\s*/, '');
+const travelLabel = r => r.travel === 'ขับไป-รับคนได้' ? `ขับไป · ว่าง ${num(r.seats)} ที่` : (r.travel || '');
+function tripBadges(r) {
+  if (isNo(r)) return `<span class="badge b-nogo">ไม่ไป${noReason(r) ? ' · ' + esc(noReason(r)) : ''}</span>`;
+  if (!r.intend && !r.confirm && !r.stay && !r.travel) return '';
+  let b = '';
+  b += r.stay === 'ค้างคืน' ? '<span class="badge b-stay">ค้างคืน</span> ' : r.stay === 'ไม่ค้าง' ? '<span class="badge b-no">ไม่ค้าง</span> ' : (r.confirm ? '<span class="badge b-wait">ยังไม่ระบุที่พัก</span> ' : '');
+  b += r.travel ? `<span class="badge b-car">${esc(travelLabel(r))}</span> ` : (r.confirm ? '<span class="badge b-wait">ยังไม่ระบุการเดินทาง</span> ' : '');
+  if (r.room) b += `<span class="badge b-ok">${/^ห้อง/.test(r.room) ? '' : 'ห้อง '}${esc(r.room)}</span> `;
+  if (r.car) b += `<span class="badge b-ok">${/^รถ/.test(r.car) ? '' : 'รถ '}${esc(r.car)}</span>`;
+  return b;
+}
+let VIEW = 'list', REP_INTEND = false;
+document.querySelector('#regApp .seg').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]'); if (!b) return;
+  VIEW = b.dataset.view;
+  document.querySelectorAll('#regApp .seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderList();
+});
+function repScope() {
+  const u = $('#fUnit').value, lg = $('#fLg').value;
+  return REGD.rows.filter(r => String(r.name).trim() && (!u || r.unit === u) && (!lg || r.lg === lg) && (r.confirm || (REP_INTEND && r.intend)));
+}
+const bySexLg = (a, b) => String(a.sex).localeCompare(String(b.sex), 'th') || String(a.lg).localeCompare(String(b.lg), 'th') || String(a.name).localeCompare(String(b.name), 'th');
+function renderReport() {
+  const s = repScope();
+  const stay = s.filter(r => r.stay === 'ค้างคืน').sort(bySexLg);
+  const noStay = s.filter(r => r.stay === 'ไม่ค้าง');
+  const drivers = s.filter(r => r.travel === 'ขับไป-รับคนได้');
+  const bus = s.filter(r => r.travel === 'รถคริสตจักร');
+  const self = s.filter(r => r.travel === 'ไปเอง');
+  const seats = drivers.reduce((a, r) => a + (Number(r.seats) || 0), 0);
+  const miss = s.filter(r => !r.stay || !r.travel);
+  const f = stay.filter(r => r.sex === 'หญิง').length, m = stay.filter(r => r.sex === 'ชาย').length;
+  const tile = (l, n, sub, warn) => `<div class="rtile ${warn ? 'warn' : ''}"><div class="l">${l}</div><div class="n">${num(n)}</div><div class="s">${sub || '&nbsp;'}</div></div>`;
+  const row = (cells) => '<tr>' + cells.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>';
+  const stayRows = stay.map(r => row([r.name, r.nick, r.sex, r.age, r.lg, r.room || '—'])).join('');
+  const carRows = (title, list, mk) => list.length ? `<tr class="grp"><td colspan="6">${title} (${list.length})</td></tr>` + list.map(mk).join('') : '';
+  const travelRows = carRows('ขับรถไป รับคนได้', drivers, r => row([r.name, r.nick, r.phone, r.lg, `ว่าง ${num(r.seats)} ที่`, r.car || '—']))
+    + carRows('ไปรถคริสตจักร', bus, r => row([r.name, r.nick, r.phone, r.lg, 'รถคริสตจักร', r.car || '—']))
+    + carRows('ไปเอง', self, r => row([r.name, r.nick, r.phone, r.lg, 'ไปเอง', '—']));
+  const u0 = $('#fUnit').value, lg0 = $('#fLg').value;
+  const nogo = REGD.rows.filter(r => String(r.name).trim() && (!u0 || r.unit === u0) && (!lg0 || r.lg === lg0) && isNo(r));
+  const noRows = nogo.map(r => row([r.name, r.nick, r.lg, noReason(r) || '—'])).join('');
+  const missRows = miss.map(r => row([r.name, r.nick, r.lg, r.stay || 'ยังไม่ระบุ', r.travel || 'ยังไม่ระบุ'])).join('');
+  $('#report').innerHTML = `
+    <label class="lgsum" style="cursor:pointer"><input type="checkbox" id="repIntend" ${REP_INTEND ? 'checked' : ''} style="width:20px;height:20px"> รวมคนที่ตั้งใจแต่ยังไม่ยืนยัน (ตอนนี้นับ ${REP_INTEND ? 'ตั้งใจ + ยืนยัน' : 'เฉพาะยืนยัน'})</label>
+    <div class="rtiles">
+      ${tile('ผู้เข้าร่วม', s.length, 'ตามตัวกรองหน่วย / LG')}
+      ${tile('ค้างคืน', stay.length, `หญิง ${f} · ชาย ${m}${stay.length - f - m ? ' · ไม่ระบุเพศ ' + (stay.length - f - m) : ''}`)}
+      ${tile('รถคริสตจักร', bus.length, `ขับไปเอง ${drivers.length} คัน · ว่าง ${seats} ที่`)}
+      ${tile('ยังไม่ระบุข้อมูล', miss.length, `การพักหรือการเดินทาง · ไม่ไป ${nogo.length} คน`, miss.length > 0)}
+    </div>
+    <div class="rhead"><h3>รายชื่อจัดที่พัก · ค้างคืน ${stay.length} คน</h3><button class="btn" type="button" data-exp="rooms">Export รายชื่อจัดที่พัก (CSV)</button></div>
+    <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>เพศ</th><th>อายุ</th><th>LG</th><th>ห้อง</th></tr></thead><tbody>${stayRows || '<tr><td colspan="6">ยังไม่มีคนเลือกค้างคืน</td></tr>'}</tbody></table></div>
+    <p class="muted">ไม่ค้าง ${noStay.length} คน</p>
+    <div class="rhead"><h3>รายชื่อจัดรถ · รถคริสตจักร ${bus.length} คน · ที่นั่งรถส่วนตัวว่าง ${seats} ที่${bus.length > seats ? ' · ต้องหารถเพิ่มอีก ' + (bus.length - seats) + ' ที่' : ''}</h3><button class="btn" type="button" data-exp="cars">Export รายชื่อจัดรถ (CSV)</button></div>
+    <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>เบอร์โทร</th><th>LG</th><th>การเดินทาง</th><th>คันรถ</th></tr></thead><tbody>${travelRows || '<tr><td colspan="6">ยังไม่มีข้อมูลการเดินทาง</td></tr>'}</tbody></table></div>
+    ${miss.length ? `<div class="rhead"><h3>ยังไม่ระบุการพักหรือการเดินทาง · ${miss.length} คน</h3><button class="btn" type="button" data-exp="miss" style="background:var(--warn)">Export รายชื่อที่ต้องตามข้อมูล (CSV)</button></div>
+    <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>LG</th><th>การพัก</th><th>การเดินทาง</th></tr></thead><tbody>${missRows}</tbody></table></div>` : ''}
+    ${noRows ? `<div class="rhead"><h3>ไม่ไป · ${nogo.length} คน</h3><button class="btn" type="button" data-exp="nogo" style="background:#b91c1c">Export รายชื่อไม่ไป (CSV)</button></div>
+    <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>LG</th><th>เหตุผล</th></tr></thead><tbody>${noRows}</tbody></table></div>` : ''}
+    <p class="muted">ไฟล์ CSV เปิดด้วย Excel หรือ Google Sheets ได้ · มีชื่อและเบอร์โทรสมาชิก ส่งเฉพาะทีมที่เกี่ยวข้อง</p>`;
+}
+function csvDownload(name, head, rows) {
+  const q = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const txt = '\ufeff' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+document.addEventListener('change', e => { if (e.target.id === 'repIntend') { REP_INTEND = e.target.checked; renderReport(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-exp]'); if (!b) return;
+  const s = repScope(), d = new Date(), stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const scopeName = $('#fLg').value || $('#fUnit').value || 'ทั้งหมด';
+  if (b.dataset.exp === 'rooms') csvDownload(`ค่าย2027-จัดที่พัก-${scopeName}-${stamp}.csv`, ['ชื่อ-สกุล', 'ชื่อเล่น', 'เพศ', 'อายุ', 'หน่วย', 'LG', 'คนใหม่', 'ห้องที่จัด', 'หมายเหตุ'],
+    s.filter(r => r.stay === 'ค้างคืน').sort(bySexLg).map(r => [r.name, r.nick, r.sex, r.age, r.unit, r.lg, r.isNew ? 'ใช่' : '', r.room, r.note]));
+  if (b.dataset.exp === 'cars') csvDownload(`ค่าย2027-จัดรถ-${scopeName}-${stamp}.csv`, ['การเดินทาง', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เบอร์โทร', 'หน่วย', 'LG', 'ที่นั่งว่าง (ถ้าขับไป)', 'ค้างคืน', 'คันรถที่จัด'],
+    s.filter(r => r.travel).sort((a, b) => String(a.travel).localeCompare(String(b.travel), 'th') || String(a.lg).localeCompare(String(b.lg), 'th')).map(r => [r.travel, r.name, r.nick, r.phone, r.unit, r.lg, r.travel === 'ขับไป-รับคนได้' ? r.seats : '', r.stay, r.car]));
+  if (b.dataset.exp === 'nogo') csvDownload(`ค่าย2027-ไม่ไป-${scopeName}-${stamp}.csv`, ['ชื่อ-สกุล', 'ชื่อเล่น', 'หน่วย', 'LG', 'เหตุผล'],
+    REGD.rows.filter(r => String(r.name).trim() && (!$('#fUnit').value || r.unit === $('#fUnit').value) && (!$('#fLg').value || r.lg === $('#fLg').value) && isNo(r)).map(r => [r.name, r.nick, r.unit, r.lg, noReason(r)]));
+  if (b.dataset.exp === 'miss') csvDownload(`ค่าย2027-ต้องตามข้อมูล-${scopeName}-${stamp}.csv`, ['ชื่อ-สกุล', 'ชื่อเล่น', 'หน่วย', 'LG', 'การพัก', 'การเดินทาง'],
+    s.filter(r => !r.stay || !r.travel).map(r => [r.name, r.nick, r.unit, r.lg, r.stay || 'ยังไม่ระบุ', r.travel || 'ยังไม่ระบุ']));
+});
 function renderList() {
+  const rep = VIEW === 'report';
+  $('#report').hidden = !rep; $('#list').hidden = rep; $('#chips').hidden = rep; $('#fQ').hidden = rep; $('#lgsum').hidden = rep;
+  if (rep) { $('#addCard').hidden = true; renderReport(); return; }
   const rows = visible();
   const lg = $('#fLg').value, u = $('#fUnit').value;
   const scope = REGD.rows.filter(r => String(r.name).trim() && (!u || r.unit === u) && (!lg || r.lg === lg));
-  $('#lgsum').innerHTML = `<span>รายชื่อ <b>${scope.length}</b></span><span>ตั้งใจ <b>${scope.filter(r => r.intend).length}</b></span><span>ยืนยัน <b>${scope.filter(r => r.confirm).length}</b></span><span>ค้างคืน <b>${scope.filter(r => r.confirm && r.stay === 'ค้างคืน').length}</b></span><span>ตรวจเงินแล้ว <b>${scope.filter(r => r.confirm && r.pay === 'ตรวจแล้ว').length}</b></span>`;
+  $('#lgsum').innerHTML = `<span>รายชื่อ <b>${scope.length}</b></span><span>ตั้งใจ <b>${scope.filter(r => r.intend).length}</b></span><span>ยืนยัน <b>${scope.filter(r => r.confirm).length}</b></span><span>ค้างคืน <b>${scope.filter(r => r.confirm && r.stay === 'ค้างคืน').length}</b></span><span>ตรวจเงินแล้ว <b>${scope.filter(r => r.confirm && r.pay === 'ตรวจแล้ว').length}</b></span><span>ไม่ไป <b>${scope.filter(isNo).length}</b></span>`;
   $('#list').innerHTML = rows.length ? rows.map(personHtml).join('') : '<div class="empty card">ไม่มีรายชื่อตามตัวกรองนี้</div>';
   $('#addCard').hidden = !lg;
   $('#addLg').textContent = lg;
@@ -369,14 +481,17 @@ function personHtml(r) {
   const fld = (k, label, input, cls) => `<div class="f ${cls || ''}"><label for="i${r.row}${k}">${label}</label>${input}</div>`;
   const inp = (k, type, extra) => `<input id="i${r.row}${k}" data-k="${k}" type="${type || 'text'}" value="${esc(r[k])}" ${extra || ''}>`;
   const sel = (k, list, blank) => `<select id="i${r.row}${k}" data-k="${k}">${opt(list, r[k], blank)}</select>`;
-  return `<div class="person ${r.confirm ? 'c' : ''}" data-row="${r.row}">
+  const no = isNo(r);
+  return `<div class="person ${r.confirm ? 'c' : ''} ${no ? 'x' : ''}" data-row="${r.row}">
     <div class="prow">
       <button class="pname" data-act="open" aria-expanded="${isOpen}"><b>${esc(r.name)}</b>${r.nick ? ' (' + esc(r.nick) + ')' : ''}
-        <small>${esc(r.lg)} ${r.isNew ? '<span class="badge b-new">คนใหม่</span>' : ''} ${payBadge(r.pay)} ${r.confirm && r.stay ? '· ' + esc(r.stay) : ''}</small></button>
+        <small>${esc(r.lg)} ${r.isNew ? '<span class="badge b-new">คนใหม่</span>' : ''} ${payBadge(r.pay)} ${tripBadges(r)}</small></button>
       <button class="tg" data-tg="intend" aria-pressed="${r.intend}">${CHECK}ตั้งใจ</button>
       <button class="tg cf" data-tg="confirm" aria-pressed="${r.confirm}">${CHECK}ยืนยัน</button>
+      <button class="tg no" data-no aria-pressed="${no}">✕ ไม่ไป</button>
     </div>
     ${isOpen ? `<div class="detail">
+      ${no ? fld('noreason', 'เหตุผลที่ไม่ไป', `<input id="i${r.row}noreason" data-k="noreason" type="text" value="${esc(noReason(r))}" placeholder="เช่น ติดงาน กลับบ้านต่างจังหวัด ไม่สบาย">`, 'w3 nogo') : ''}
       ${fld('name', 'ชื่อ-สกุล', inp('name'), 'w2')}${fld('nick', 'ชื่อเล่น', inp('nick'))}
       ${fld('sex', 'เพศ', sel('sex', ['หญิง', 'ชาย'], true))}${fld('age', 'อายุ', inp('age', 'number', 'min="0" max="120"'))}
       ${fld('phone', 'เบอร์โทร', inp('phone', 'tel'))}
@@ -387,7 +502,7 @@ function personHtml(r) {
       ${fld('health', 'โรคประจำตัว / ยา', inp('health'), 'w2')}${fld('allergy', 'แพ้อาหาร / ทานไม่ได้', inp('allergy'))}
       ${fld('fee', 'ค่าลงทะเบียน (บาท)', inp('fee', 'number', 'min="0"'))}${fld('pay', 'สถานะจ่ายเงิน', sel('pay', pays))}
       ${fld('isNew', 'คนใหม่', `<select id="i${r.row}isNew" data-k="isNew"><option value="false" ${!r.isNew ? 'selected' : ''}>ไม่ใช่</option><option value="true" ${r.isNew ? 'selected' : ''}>ใช่</option></select>`)}
-      ${fld('note', 'หมายเหตุ', inp('note'), 'w3')}
+      ${no ? '' : fld('note', 'หมายเหตุ', inp('note'), 'w3')}
       ${staff ? `<div class="staff">
         ${fld('paidOn', 'วันที่จ่าย', inp('paidOn', 'date'))}
         ${fld('room', 'ห้องพัก', sel('room', REGD.rooms, true))}
@@ -405,7 +520,7 @@ function save(row, key, value, prevName) {
   return run('saveField', PIN, row, prevName != null ? prevName : r.name, key, value).then(nr => {
     Object.assign(r, nr);
     const m2 = document.getElementById('s' + row); if (m2) { m2.className = 'saved'; m2.textContent = 'บันทึกแล้ว'; }
-    if (key === 'intend' || key === 'confirm' || key === 'pay' || key === 'stay' || key === 'name' || key === 'nick' || key === 'isNew') rerenderPerson(row);
+    if (key === 'intend' || key === 'confirm' || key === 'note' || key === 'pay' || key === 'stay' || key === 'name' || key === 'nick' || key === 'isNew') rerenderPerson(row);
     refreshSumSoon();
   }).catch(e => {
     toast(e.message || 'บันทึกไม่สำเร็จ');
@@ -421,7 +536,7 @@ function rerenderPerson(row) {
   if (active) { const f = document.getElementById('i' + row + active); if (f) f.focus(); }
   const lg = $('#fLg').value, u = $('#fUnit').value;
   const scope = REGD.rows.filter(r => String(r.name).trim() && (!u || r.unit === u) && (!lg || r.lg === lg));
-  $('#lgsum').innerHTML = `<span>รายชื่อ <b>${scope.length}</b></span><span>ตั้งใจ <b>${scope.filter(r => r.intend).length}</b></span><span>ยืนยัน <b>${scope.filter(r => r.confirm).length}</b></span><span>ค้างคืน <b>${scope.filter(r => r.confirm && r.stay === 'ค้างคืน').length}</b></span><span>ตรวจเงินแล้ว <b>${scope.filter(r => r.confirm && r.pay === 'ตรวจแล้ว').length}</b></span>`;
+  $('#lgsum').innerHTML = `<span>รายชื่อ <b>${scope.length}</b></span><span>ตั้งใจ <b>${scope.filter(r => r.intend).length}</b></span><span>ยืนยัน <b>${scope.filter(r => r.confirm).length}</b></span><span>ค้างคืน <b>${scope.filter(r => r.confirm && r.stay === 'ค้างคืน').length}</b></span><span>ตรวจเงินแล้ว <b>${scope.filter(r => r.confirm && r.pay === 'ตรวจแล้ว').length}</b></span><span>ไม่ไป <b>${scope.filter(isNo).length}</b></span>`;
 }
 let sumT;
 const refreshSumSoon = () => { clearTimeout(sumT); sumT = setTimeout(loadPublic, 4000); };
@@ -429,8 +544,19 @@ $('#list').addEventListener('click', e => {
   const p = e.target.closest('.person'); if (!p) return;
   const row = Number(p.dataset.row), r = findRow(row);
   const tg = e.target.closest('[data-tg]');
+  if (e.target.closest('[data-no]')) {
+    if (isNo(r)) { r.note = ''; save(row, 'note', ''); renderList(); return; }
+    r.note = 'ไม่ไป: ';
+    save(row, 'note', 'ไม่ไป: ');
+    if (r.confirm) { r.confirm = false; save(row, 'confirm', false); }
+    if (r.intend) { r.intend = false; save(row, 'intend', false); }
+    open = row; renderList();
+    setTimeout(() => { const i = document.getElementById('i' + row + 'noreason'); if (i) i.focus(); }, 50);
+    return;
+  }
   if (tg) {
     const k = tg.dataset.tg, v = !r[k];
+    if (v && isNo(r)) { r.note = ''; save(row, 'note', ''); setTimeout(() => rerenderPerson(row), 0); }
     r[k] = v; tg.setAttribute('aria-pressed', v);
     if (k === 'confirm' && v && !r.intend) { r.intend = true; save(row, 'intend', true); }
     save(row, k, v);
@@ -443,6 +569,7 @@ $('#list').addEventListener('change', e => {
   const row = Number(e.target.closest('.person').dataset.row), r = findRow(row);
   let v = e.target.value;
   if (k === 'isNew') v = v === 'true';
+  if (k === 'noreason') { r.note = 'ไม่ไป: ' + v.trim(); save(row, 'note', r.note); return; }
   if (k === 'name' && !v.trim()) { toast('ชื่อห้ามว่าง'); e.target.value = r.name; return; }
   const prevName = r.name;
   save(row, k, v, prevName);
