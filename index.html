@@ -72,7 +72,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .detail{border-top:1px solid var(--line);padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
 .f label{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
 .f.w2{grid-column:span 2}.f.w3{grid-column:1/-1}
-.carbox select{border-color:#93c5fd}.ride{min-height:42px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0}
+.carbox select{border-color:#93c5fd}.hint{display:block;font-size:13px;color:var(--muted);margin-top:4px}.ride{min-height:42px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0}
 .staff{background:var(--tint);border-radius:10px;padding:10px;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .saved{font-size:13px;color:var(--ok);grid-column:1/-1;min-height:18px}
 .saved.err{color:#b91c1c}
@@ -100,6 +100,8 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;background:#fff}
 .seg button{border:0;background:transparent;padding:8px 18px;min-height:44px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}
+@media(max-width:440px){.seg button{padding:8px 11px;font-size:15px}.fresh{margin-left:0}}
 .b-stay{background:#ede9fe;color:#5b21b6}.b-car{background:var(--tint);color:var(--blue)}
 .rtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .rtile{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:12px 14px}
@@ -112,6 +114,19 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
 .rs input.n{width:80px}.rs td.k{font-weight:600;white-space:nowrap}.rs .del{border:1px solid #fecaca;background:#fff;color:#b91c1c;border-radius:8px;min-height:40px;padding:0 12px;font:inherit;cursor:pointer}
 .rs .del:disabled{opacity:.35;cursor:not-allowed}.resadd{background:var(--tint);margin-top:10px}.resadd h4{margin:0 0 8px;font-size:16px}.resadd .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.resadd input{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}.resadd label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.resadd .btn{width:100%;min-height:44px}.rs .left.neg{color:#b91c1c}.rs .ph{color:var(--muted);font-size:13px}
 .grp td{background:var(--tint);font-weight:600;color:var(--ink)}
+.sync{position:fixed;top:10px;right:10px;z-index:20;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.sync.ok{background:var(--ok)}.sync.err{background:#b91c1c}
+.fresh{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px 8px;vertical-align:top;flex-wrap:wrap}
+.fresh .chip{min-height:44px}.fresh .chip:disabled{opacity:.5}
+.payinfo{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 12px;color:var(--text)}.payinfo b{color:var(--ink)}
+.over{color:#b91c1c;font-weight:600}.owe{color:var(--warn);font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mcard{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);padding:12px 14px}
+.mcard.warn{box-shadow:inset 0 0 0 2px #f59e0b,0 4px 12px rgba(0,0,0,.06)}
+.mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mh b{color:var(--ink);font-family:'Kanit',sans-serif;font-weight:600}.mh span{font-size:14px;color:var(--muted);white-space:nowrap}
+.ms{font-size:13px;color:var(--muted)}
+.mp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mp span{background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;color:var(--ink)}.mp small{color:var(--muted)}.mp i{font-size:14px;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px;font-size:15px}.facts b{color:var(--ink)}
 @media(max-width:760px){.rtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* venue */
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -163,7 +178,9 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
       <p class="muted" id="gateMsg"></p>
     </div>
     <div id="regApp" hidden>
-      <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-view="list" aria-pressed="true">รายชื่อ</button><button type="button" data-view="report" aria-pressed="false">รายงาน &amp; Export</button><button type="button" data-view="setup" aria-pressed="false" id="segSetup" hidden>ตั้งค่าห้อง &amp; รถ</button></div>
+      <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-view="list" aria-pressed="true">รายชื่อ</button><button type="button" data-view="report" aria-pressed="false">รายงาน &amp; Export</button><button type="button" data-view="setup" aria-pressed="false" id="segSetup" hidden>ตั้งค่าห้องพัก</button></div>
+      <span class="fresh"><button type="button" class="chip" id="refresh">↻ โหลดข้อมูลล่าสุด</button> <span class="muted" id="loadedAt"></span></span>
+      <div class="payinfo" id="payinfo"><b>ค่าลงทะเบียน</b> ผู้ใหญ่ 499 บาท · เด็กไม่เกิน 12 ปี 150 บาท · หัวหน้า LG รวบรวมโอนพร้อมเพย์ <b>081-765-7748</b> รวีวรรณ (พี่ก้อย) ภายใน<b>พุธ 6 ม.ค. 2027</b> แล้วเปลี่ยนสถานะเป็น "จ่ายแล้ว รอตรวจ"</div>
       <div class="filters">
         <select id="fUnit" aria-label="หน่วย"></select>
         <select id="fLg" aria-label="LG"></select>
@@ -257,6 +274,7 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
   <section id="groups" hidden></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div class="sync" id="sync" role="status" hidden></div>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -301,6 +319,7 @@ function renderPublic() {
   const unitRows = s.units.map(u => `<tr><td>${esc(u.key)}</td><td class="n">${u.total}</td><td class="n">${u.intend}</td><td class="n">${u.confirm}</td><td><div class="bar"><i style="width:${pct(u.confirm,u.total)}%"></i></div></td><td class="n">${u.stay}</td><td class="n">${u.paid}</td></tr>`).join('');
   const lgRows = s.lgs.map(u => `<tr><td>${esc(u.key)}</td><td>${esc(u.unit)}</td><td class="n">${u.total}</td><td class="n">${u.intend}</td><td class="n">${u.confirm}</td><td class="n">${u.isNew}</td><td class="n">${u.paid}</td></tr>`).join('');
   $('#overview').innerHTML = `
+    <div class="card facts"><span><b>วันค่าย</b> ศุกร์ 8 – เสาร์ 9 ม.ค. 2027</span><span><b>สถานที่</b> ภูอิงฟ้า รีสอร์ท อ.แม่ริม</span><span><b>ค่าลงทะเบียน</b> ผู้ใหญ่ 499 · เด็กไม่เกิน 12 ปี 150 บาท</span><span><b>ชำระเงิน</b> ผ่านหัวหน้า LG ภายในพุธ 6 ม.ค. 2027</span></div>
     <div class="kpis">
       <div class="kpi"><div class="l">ตั้งใจเข้าร่วม</div><div class="n">${num(s.intend)}</div><div class="s">จากรายชื่อ ${num(s.total)} คน</div></div>
       <div class="kpi"><div class="l">ยืนยันแล้ว</div><div class="n">${num(s.confirm)}</div><div class="s">คนใหม่ ${num(s.isNew)} คน</div></div>
@@ -333,10 +352,17 @@ function renderPublic() {
   const tbl = (id, title, note, hdr, rows, numCols) => {
     $('#' + id).innerHTML = `<div class="h2row"><h2>${title}</h2><span class="muted">${note}</span></div>` + (rows.length
       ? `<div class="card scroll"><table><thead><tr>${hdr.map((h, i) => `<th class="${numCols.includes(i) ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${hdr.map((h, i) => `<td class="${numCols.includes(i) ? 'n' : ''}">${esc(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-      : '<div class="empty card">ยังไม่มีข้อมูล</div>');
+      : '<div class="empty card">ยังไม่มีข้อมูล ทีมงานกำลังจัดเตรียม</div>');
   };
-  tbl('rooms', 'ห้องพัก', `ต้องการ: หญิง ${num(s.stayF)} · ชาย ${num(s.stayM)} · รวม ${num(s.stay)} คน`, ['ห้อง', 'ประเภท', 'จุได้', 'จัดแล้ว', 'ว่าง', 'หมายเหตุ'], PUB.rooms, [2, 3, 4]);
-  tbl('cars', 'รถ', `ขอไปรถคริสตจักร ${num(s.bus)} คน`, ['คันรถ', 'ประเภท', 'คนขับ', 'ที่นั่ง', 'จัดแล้ว', 'ว่าง', 'หัวหน้าคันรถ'], PUB.cars, [3, 4, 5]);
+  tbl('rooms', 'ห้องพัก', `ต้องการ: หญิง ${num(s.stayF)} · ชาย ${num(s.stayM)} · รวม ${num(s.stay)} คน`, ['ห้อง', 'ประเภท', 'จุได้', 'จัดแล้ว', 'ว่าง', 'หมายเหตุ'], PUB.rooms.filter(r => !(/^ห้อง \d+$/.test(r[0]) && !r[1] && !r[2] && !Number(r[3]))), [2, 3, 4]);
+  const oldCars = PUB.cars.filter(r => !(/^คัน \d+$/.test(r[0]) && !r[1] && !r[2] && !r[3] && !Number(r[4])));
+  if (oldCars.length) tbl('cars', 'รถ', `ขอไปรถคริสตจักร ${num(s.bus)} คน`, ['คันรถ', 'ประเภท', 'คนขับ', 'ที่นั่ง', 'จัดแล้ว', 'ว่าง', 'หัวหน้าคันรถ'], oldCars, [3, 4, 5]); else $('#cars').innerHTML = '';
+  $('#cars').insertAdjacentHTML('afterbegin', `<div class="h2row"><h2>การเดินทาง</h2><span class="muted">นับจากผู้ยืนยัน</span></div>
+    <div class="card"><div class="stat"><span>ขับรถไปและรับคนได้</span><b>${num(s.drivers)} คัน · ${num(s.seats)} ที่นั่ง</b></div>
+      <div class="stat"><span>ต้องการรถ (เลือก "รถคริสตจักร")</span><b>${num(s.bus)} คน</b></div>
+      <div class="stat"><span>ที่นั่งที่ยังขาด</span><b>${num(Math.max(0, s.bus - s.seats))}</b></div>
+      <div class="stat"><span>ไปเอง</span><b>${num(s.self)} คน</b></div>
+      <p class="muted">รายการรถมาจากคนที่เลือกการเดินทางเป็น "ขับไป-รับคนได้" · ใครนั่งคันไหน ดูได้ในหน้าลงทะเบียน › รายงาน &amp; Export</p></div>`);
   tbl('groups', 'กลุ่มกิจกรรม', 'คละ LG และหน่วย', ['กลุ่ม', 'ชื่อ / สี', 'พี่เลี้ยงกลุ่ม', 'Trainee', 'สมาชิก', 'ชาย', 'หญิง', 'คนใหม่'], PUB.groups, [4, 5, 6, 7]);
 }
 const loadPublic = () => run('getPublic').then(d => { PUB = d; renderPublic(); }).catch(e => { $('#overview').innerHTML = `<div class="empty">โหลดไม่สำเร็จ: ${esc(e.message || e)}</div>`; });
@@ -345,12 +371,17 @@ const loadPublic = () => run('getPublic').then(d => { PUB = d; renderPublic(); }
 function login(pin, silent) {
   $('#gateMsg').textContent = 'กำลังตรวจรหัส…';
   return run('getRows', pin).then(d => {
-    PIN = pin; ROLE = d.role; REGD = d; store.set('camp27pin', pin);
+    PIN = pin; ROLE = d.role; REGD = d; store.set('camp27pin', pin); loadedAt = Date.now(); stampLoaded();
     $('#gate').hidden = true; $('#regApp').hidden = false;
     $('#who').textContent = ROLE === 'staff' ? 'เข้าใช้ในฐานะทีมงาน' : 'เข้าใช้ในฐานะหัวหน้า LG';
-    $('#segSetup').hidden = false; $('#segSetup').textContent = ROLE === 'staff' ? 'ตั้งค่าห้อง & รถ' : 'จัดการรถ';
+    $('#segSetup').hidden = ROLE !== 'staff'; $('#segSetup').textContent = 'ตั้งค่าห้องพัก';
+    if (ROLE !== 'staff' && VIEW === 'setup') { VIEW = 'list'; document.querySelectorAll('#regApp .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.view === 'list')); }
     initFilters(); renderList();
-  }).catch(e => { $('#gateMsg').textContent = silent ? '' : (e.message || 'รหัสไม่ถูกต้อง'); store.set('camp27pin', ''); PIN = ''; });
+  }).catch(e => {
+    const bad = /รหัสไม่ถูกต้อง/.test(e.message || '');       // เน็ตหลุดไม่ควรทำให้ต้องใส่รหัสใหม่
+    $('#gateMsg').textContent = bad ? (silent ? '' : 'รหัสไม่ถูกต้อง') : 'เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง';
+    if (bad) { store.set('camp27pin', ''); PIN = ''; }
+  });
 }
 $('#gateForm').addEventListener('submit', e => { e.preventDefault(); login($('#pin').value.trim()); });
 $('#logout').addEventListener('click', () => { store.set('camp27pin', ''); PIN = ''; REGD = null; $('#regApp').hidden = true; $('#gate').hidden = false; $('#gateMsg').textContent = ''; $('#pin').value = ''; });
@@ -383,7 +414,7 @@ function visible() {
 const isNo = r => /^ไม่ไป/.test(String(r.note || ''));
 const noReason = r => String(r.note || '').replace(/^ไม่ไป\s*[:：]?\s*/, '');
 function resOptions(kind, r) {
-  const cur = String(r[kind] || ''), info = RESDEF[kind].info(), names = info.length ? info.map(x => x.name) : (kind === 'room' ? REGD.rooms : REGD.cars) || [];
+  const cur = String(r[kind] || ''), info = RESDEF[kind].info(), names = REGD[kind + 'Info'] ? info.filter(x => x.name === cur || !isPhRes(kind, x)).map(x => x.name) : (kind === 'room' ? REGD.rooms : REGD.cars) || [];
   let o = '<option value="">—</option>';
   names.forEach(n => {
     const i = info.find(x => x.name === n), left = i && i.cap !== '' ? i.cap - usedIn(kind, n) : null, on = n === cur;
@@ -392,32 +423,41 @@ function resOptions(kind, r) {
   if (cur && !names.includes(cur)) o += `<option value="${esc(cur)}" selected>${esc(cur)}</option>`;
   return o;
 }
-const DRV = 'ไปกับ ';
+const DRV = 'ไปกับ ', DRIVE = 'ขับไป-รับคนได้';
+const FEE = { adult: 499, kid: 150 };   // ค่าลงทะเบียน: ผู้ใหญ่ / เด็กไม่เกิน 12 ปี
+const seatTxt = left => left < 0 ? `เกิน ${-left} ที่` : `ว่าง ${left} ที่`;
+/* ชื่อชั่วคราวที่ชีตเตรียมไว้ (ห้อง 1…, คัน 1…) และยังไม่มีใครใช้ ไม่ต้องแสดงเป็นตัวเลือก */
+const rawUsed = (kind, name) => REGD.rows.filter(r => String(r[RESDEF[kind].key] || '').trim() === name).length;
+const isPhRes = (kind, x) => (kind === 'room' ? /^ห้อง \d+$/ : /^คัน \d+$/).test(x.name) && x.cap === '' && !x.type && !x.note && !x.driver && !x.leader && !rawUsed(kind, x.name);
 const riderOf = r => String(r.car || '').startsWith(DRV) ? String(r.car).slice(DRV.length).trim() : '';
 const ridersFor = d => REGD.rows.filter(x => x.row !== d.row && !isNo(x) && riderOf(x) === String(d.name).trim());
 const seatsLeft = d => (Number(d.seats) || 0) - ridersFor(d).length;
 const nickOf = name => { const d = REGD.rows.find(x => String(x.name).trim() === name); return d && d.nick ? d.nick : name; };
-const travelLabel = r => r.travel === 'ขับไป-รับคนได้' ? `ขับไป · รับ ${ridersFor(r).length} · ว่าง ${seatsLeft(r)} ที่` : (r.travel || '');
+const travelLabel = r => r.travel === DRIVE ? `ขับไป · รับ ${ridersFor(r).length} · ${seatTxt(seatsLeft(r))}` : (r.travel || '');
 const carLabel = v => String(v).startsWith(DRV) ? DRV + nickOf(String(v).slice(DRV.length).trim()) : (/^รถ/.test(v) ? v : 'รถ ' + v);
 function carOptions(r) {
   const cur = String(r.car || '');
-  const staff = ROLE === 'staff';
-  const drivers = REGD.rows.filter(d => d.row !== r.row && d.travel === 'ขับไป-รับคนได้' && !isNo(d) && (d.intend || d.confirm) && String(d.name).trim() && (staff || d.unit === r.unit))
-    .sort((a, b) => (a.lg === r.lg ? 0 : 1) - (b.lg === r.lg ? 0 : 1) || String(a.lg).localeCompare(String(b.lg), 'th'));
-  const cars = (REGD.cars || []).filter(Boolean);
+  const grp = d => d.lg === r.lg ? 0 : d.unit === r.unit ? 1 : 2;
+  const drivers = REGD.rows.filter(d => d.row !== r.row && d.travel === DRIVE && going(d))
+    .sort((a, b) => grp(a) - grp(b) || String(a.lg).localeCompare(String(b.lg), 'th') || String(a.nick || a.name).localeCompare(String(b.nick || b.name), 'th'));
   let o = '<option value="">— ยังไม่ได้จัด</option>', seen = !cur;
-  if (cars.length) o += '<optgroup label="รถคริสตจักร / รถเช่า">' + cars.map(c => {
-    if (c === cur) seen = true;
-    const i = (REGD.carInfo || []).find(x => x.name === c), left = i && i.cap !== '' ? i.cap - usedIn('car', c) : null, on = c === cur;
-    return `<option value="${esc(c)}" ${on ? 'selected' : ''} ${!on && left !== null && left <= 0 ? 'disabled' : ''}>${esc(c)}${left === null ? '' : (left <= 0 && !on ? ' · เต็ม' : ' · ว่าง ' + left + ' ที่')}</option>`;
-  }).join('') + '</optgroup>';
-  if (drivers.length) o += '<optgroup label="ไปกับคนที่ขับรถไป">' + drivers.map(d => {
-    const v = DRV + String(d.name).trim(), on = v === cur, left = seatsLeft(d);
+  ['LG เดียวกัน', 'หน่วยเดียวกัน', 'หน่วยอื่น'].forEach((label, g) => {
+    const list = drivers.filter(d => grp(d) === g); if (!list.length) return;
+    o += `<optgroup label="${label}">` + list.map(d => {
+      const v = DRV + String(d.name).trim(), on = v === cur, left = seatsLeft(d);
+      if (on) seen = true;
+      return `<option value="${esc(v)}" ${on ? 'selected' : ''} ${!on && left <= 0 ? 'disabled' : ''}>รถ${esc(d.nick || d.name)}${g ? ' (' + esc(String(d.lg).replace(/^LG /, '')) + ')' : ''} · ${left <= 0 && !on ? 'เต็ม' : seatTxt(left)}</option>`;
+    }).join('') + '</optgroup>';
+  });
+  /* รถที่เคยเพิ่มไว้ในแท็บ "รถ" ของชีต (แบบเดิม) ยังเลือกได้ถ้ามีอยู่จริง */
+  const old = (REGD.carInfo || []).filter(x => x.name === cur || !isPhRes('car', x));
+  if (old.length) o += '<optgroup label="รถที่ทีมงานเพิ่มไว้">' + old.map(c => {
+    const on = c.name === cur, left = c.cap !== '' ? c.cap - usedIn('car', c.name) : null;
     if (on) seen = true;
-    return `<option value="${esc(v)}" ${on ? 'selected' : ''} ${!on && left <= 0 ? 'disabled' : ''}>${esc(d.nick || d.name)}${d.lg !== r.lg ? ' (' + esc(d.lg) + ')' : ''} · ${left <= 0 && !on ? 'เต็ม' : 'ว่าง ' + left + ' ที่'}</option>`;
+    return `<option value="${esc(c.name)}" ${on ? 'selected' : ''} ${!on && left !== null && left <= 0 ? 'disabled' : ''}>${esc(c.name)}${left === null ? '' : (left <= 0 && !on ? ' · เต็ม' : ' · ' + seatTxt(left))}</option>`;
   }).join('') + '</optgroup>';
-  if (!seen) o += `<option value="${esc(cur)}" selected>${esc(carLabel(cur))}</option>`;
-  if (!cars.length && !drivers.length) o += '<option value="" disabled>ยังไม่มีคันรถหรือคนขับให้เลือก</option>';
+  if (!seen) o += `<option value="${esc(cur)}" selected>${esc(carLabel(cur))} (ไม่พบคันนี้แล้ว)</option>`;
+  if (!drivers.length && !old.length) o += '<option value="" disabled>ยังไม่มีใครแจ้งว่าขับรถไป</option>';
   return o;
 }
 function tripBadges(r) {
@@ -436,6 +476,7 @@ document.querySelector('#regApp .seg').addEventListener('click', e => {
   VIEW = b.dataset.view;
   document.querySelectorAll('#regApp .seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
   renderList();
+  if (VIEW !== 'list' && Date.now() - loadedAt > 30000) reload(false, true);   // รายงานควรเป็นข้อมูลล่าสุด
 });
 function repScope() {
   const u = $('#fUnit').value, lg = $('#fLg').value;
@@ -464,6 +505,17 @@ function renderReport() {
   const nogo = REGD.rows.filter(r => String(r.name).trim() && (!u0 || r.unit === u0) && (!lg0 || r.lg === lg0) && isNo(r));
   const noRows = nogo.map(r => row([r.name, r.nick, r.lg, noReason(r) || '—'])).join('');
   const missRows = miss.map(r => row([r.name, r.nick, r.lg, r.stay || 'ยังไม่ระบุ', r.travel || 'ยังไม่ระบุ'])).join('');
+  /* การเงิน: นับเฉพาะคนที่ยืนยันแล้ว */
+  const pay = payGroups(s.filter(r => r.confirm)), pt = pay.total;
+  const payRows = pay.list.map(g => `<tr><td>${esc(g.lg)}</td><td class="n">${g.n}</td><td class="n">${num(g.due)}</td><td class="n">${num(g.wait)}</td><td class="n">${num(g.ok)}</td><td class="n ${g.due - g.wait - g.ok > 0 ? 'owe' : ''}">${num(g.due - g.wait - g.ok)}</td><td class="n">${g.ex || ''}</td></tr>`).join('')
+    + (pay.list.length > 1 ? `<tr class="grp"><td>รวม</td><td class="n">${pt.n}</td><td class="n">${num(pt.due)}</td><td class="n">${num(pt.wait)}</td><td class="n">${num(pt.ok)}</td><td class="n">${num(pt.due - pt.wait - pt.ok)}</td><td class="n">${pt.ex || ''}</td></tr>` : '');
+  /* ใครนั่งคันไหน / พักห้องไหน */
+  const inScope = r => (!u0 || r.unit === u0) && (!lg0 || r.lg === lg0);
+  const who = x => esc(x.nick || x.name) + (lg0 ? '' : ` <small>${esc(String(x.lg).replace(/^LG /, ''))}</small>`);
+  const unitCard = u => `<div class="mcard ${u.warn ? 'warn' : ''}"><div class="mh"><b>${esc(u.name)}</b><span class="${u.cap !== '' && u.ps.length > u.cap ? 'over' : ''}">${u.ps.length}${u.cap !== '' ? ' / ' + u.cap : ''} ${u.unit}</span></div>${u.sub ? `<div class="ms">${esc(u.sub)}</div>` : ''}<div class="mp">${u.ps.length ? u.ps.map(x => `<span>${who(x)}</span>`).join('') : '<i>ยังไม่มีคน</i>'}</div></div>`;
+  const cu = carUnits().filter(u => u.ps.some(inScope) || (u.driver && inScope(u.driver)) || (!u0 && !lg0));
+  const ru = roomUnits().filter(u => u.ps.some(inScope) || (!u0 && !lg0));
+  const hl = ROLE === 'staff' ? s.filter(r => String(r.health || '').trim() || String(r.allergy || '').trim()) : [];
   $('#report').innerHTML = `
     <label style="cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:10px"><input type="checkbox" id="repIntend" ${REP_INTEND ? 'checked' : ''} style="width:20px;height:20px;flex-shrink:0;margin-top:3px"><span>รวมคนที่ตั้งใจแต่ยังไม่ยืนยัน (ตอนนี้นับ${REP_INTEND ? 'ตั้งใจ + ยืนยัน' : 'เฉพาะยืนยัน'})</span></label>
     <div class="rtiles">
@@ -477,11 +529,57 @@ function renderReport() {
     <p class="muted">ไม่ค้าง ${noStay.length} คน</p>
     <div class="rhead"><h3>รายชื่อจัดรถ · รถคริสตจักร ${bus.length} คน · ที่นั่งรถส่วนตัวว่าง ${seats} ที่${noCar.length ? ' · ยังไม่ได้จัดคัน ' + noCar.length + ' คน' : ''}${noCar.length > seats ? ' · ต้องหารถเพิ่มอีก ' + (noCar.length - seats) + ' ที่' : ''}</h3><button class="btn" type="button" data-exp="cars">Export รายชื่อจัดรถ (CSV)</button></div>
     <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>เบอร์โทร</th><th>LG</th><th>การเดินทาง</th><th>คันรถ / ผู้โดยสาร</th></tr></thead><tbody>${travelRows || '<tr><td colspan="6">ยังไม่มีข้อมูลการเดินทาง</td></tr>'}</tbody></table></div>
+    <div class="rhead"><h3>ใครนั่งคันไหน · ${cu.length} คัน</h3><button class="btn ghost" type="button" data-exp="carlist">Export รายชื่อแยกตามคัน (CSV)</button></div>
+    ${cu.length ? `<div class="mgrid">${cu.map(unitCard).join('')}</div>` : '<div class="card muted">ยังไม่มีการจัดรถ</div>'}
+    <div class="rhead"><h3>ใครพักห้องไหน · ${ru.length} ห้อง</h3><button class="btn ghost" type="button" data-exp="roomlist">Export รายชื่อแยกตามห้อง (CSV)</button></div>
+    ${ru.length ? `<div class="mgrid">${ru.map(unitCard).join('')}</div>` : '<div class="card muted">ยังไม่มีการจัดห้อง (ทีมงานจัดห้องได้ที่หน้ารายชื่อ หลังตั้งค่าห้องแล้ว)</div>'}
+    <div class="rhead"><h3>การเงิน · ยืนยัน ${pt.n} คน · ต้องเก็บ ${num(pt.due)} บาท · ยังไม่จ่าย ${num(pt.due - pt.wait - pt.ok)} บาท</h3><button class="btn" type="button" data-exp="pay">Export รายการเงิน (CSV)</button></div>
+    <div class="card scroll rep"><table><thead><tr><th>LG</th><th class="n">ยืนยัน (คน)</th><th class="n">ต้องเก็บ</th><th class="n">แจ้งโอนแล้ว รอตรวจ</th><th class="n">ตรวจแล้ว</th><th class="n">ยังไม่จ่าย</th><th class="n">ยกเว้น/ทุน</th></tr></thead><tbody>${payRows || '<tr><td colspan="7">ยังไม่มีคนยืนยัน</td></tr>'}</tbody></table></div>
+    <p class="muted">คนที่ยังไม่ได้กรอกค่าลงทะเบียน คิดตามเกณฑ์ ผู้ใหญ่ ${FEE.adult} · เด็กไม่เกิน 12 ปี ${FEE.kid} บาท</p>
+    ${hl.length ? `<div class="rhead"><h3>สุขภาพและอาหาร · ${hl.length} คน <span class="badge b-wait">เฉพาะทีมงาน</span></h3></div>
+    <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>LG</th><th>โรคประจำตัว / ยา</th><th>แพ้อาหาร / ทานไม่ได้</th><th>ผู้ติดต่อฉุกเฉิน</th></tr></thead><tbody>${hl.map(r => row([r.name, r.nick, r.lg, r.health || '—', r.allergy || '—', r.emergency || '—'])).join('')}</tbody></table></div>
+    <p class="muted">ข้อมูลส่วนนี้ไม่มีปุ่ม Export ให้ฝ่ายปฐมพยาบาลและฝ่ายอาหารเปิดดูจากหน้านี้</p>` : ''}
     ${miss.length ? `<div class="rhead"><h3>ยังไม่ระบุการพักหรือการเดินทาง · ${miss.length} คน</h3><button class="btn" type="button" data-exp="miss" style="background:var(--warn)">Export รายชื่อที่ต้องตามข้อมูล (CSV)</button></div>
     <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>LG</th><th>การพัก</th><th>การเดินทาง</th></tr></thead><tbody>${missRows}</tbody></table></div>` : ''}
     ${noRows ? `<div class="rhead"><h3>ไม่ไป · ${nogo.length} คน</h3><button class="btn" type="button" data-exp="nogo" style="background:#b91c1c">Export รายชื่อไม่ไป (CSV)</button></div>
     <div class="card scroll rep"><table><thead><tr><th>ชื่อ-สกุล</th><th>ชื่อเล่น</th><th>LG</th><th>เหตุผล</th></tr></thead><tbody>${noRows}</tbody></table></div>` : ''}
     <p class="muted">ไฟล์ CSV เปิดด้วย Excel หรือ Google Sheets ได้ · มีชื่อและเบอร์โทรสมาชิก ส่งเฉพาะทีมที่เกี่ยวข้อง</p>`;
+}
+const due = r => r.pay === 'ยกเว้น/ทุน' ? 0 : (Number(r.fee) || defaultFee(r));
+function payGroups(list) {
+  const m = {}, total = { n: 0, due: 0, wait: 0, ok: 0, ex: 0 };
+  list.forEach(r => {
+    const g = m[r.lg] = m[r.lg] || { lg: r.lg, n: 0, due: 0, wait: 0, ok: 0, ex: 0 }, d = due(r);
+    [g, total].forEach(t => { t.n++; t.due += d; if (r.pay === 'จ่ายแล้ว รอตรวจ') t.wait += d; else if (r.pay === 'ตรวจแล้ว') t.ok += d; else if (r.pay === 'ยกเว้น/ทุน') t.ex++; });
+  });
+  return { list: Object.values(m).sort((a, b) => String(a.lg).localeCompare(String(b.lg), 'th')), total };
+}
+const going = r => !isNo(r) && String(r.name).trim();
+function carUnits() {
+  const units = [], known = new Set();
+  (REGD.carInfo || []).forEach(c => {
+    known.add(c.name); if (isPhRes('car', c)) return;
+    units.push({ name: c.name, sub: [c.type, c.driver && 'คนขับ ' + c.driver, c.leader && 'หัวหน้าคัน ' + c.leader].filter(Boolean).join(' · '), cap: c.cap, unit: 'ที่', ps: REGD.rows.filter(r => going(r) && String(r.car || '').trim() === c.name) });
+  });
+  REGD.rows.filter(d => going(d) && d.travel === DRIVE).forEach(d => {
+    known.add(DRV + String(d.name).trim());
+    units.push({ name: 'รถ' + (d.nick || d.name), sub: `คนขับ ${d.name}${d.phone ? ' · ' + d.phone : ''} · ${d.lg}`, cap: Number(d.seats) || 0, unit: 'ที่', ps: ridersFor(d), driver: d });
+  });
+  const lost = {};
+  REGD.rows.filter(r => going(r) && r.travel !== DRIVE && String(r.car || '').trim() && !known.has(String(r.car).trim())).forEach(r => { (lost[r.car] = lost[r.car] || []).push(r); });
+  Object.keys(lost).forEach(k => units.push({ name: carLabel(k), sub: 'ไม่พบคันนี้แล้ว (คนขับเปลี่ยนแผนหรือรถถูกลบ) กรุณาจัดรถใหม่', cap: '', unit: 'คน', ps: lost[k], warn: true }));
+  return units;
+}
+function roomUnits() {
+  const units = [], known = new Set();
+  (REGD.roomInfo || []).forEach(c => {
+    known.add(c.name); if (isPhRes('room', c)) return;
+    units.push({ name: c.name, sub: [c.type, c.note].filter(Boolean).join(' · '), cap: c.cap, unit: 'คน', ps: REGD.rows.filter(r => going(r) && String(r.room || '').trim() === c.name) });
+  });
+  const lost = {};
+  REGD.rows.filter(r => going(r) && String(r.room || '').trim() && !known.has(String(r.room).trim())).forEach(r => { (lost[r.room] = lost[r.room] || []).push(r); });
+  Object.keys(lost).forEach(k => units.push({ name: k, sub: 'ไม่พบห้องนี้ในรายการห้องแล้ว', cap: '', unit: 'คน', ps: lost[k], warn: true }));
+  return units;
 }
 /* ตั้งค่าห้องพัก / รถ (ทีมงาน) */
 const RESDEF = {
@@ -492,6 +590,7 @@ const RESDEF = {
     cols: [['name', 'ชื่อคันรถ', 'text'], ['type', 'ประเภท', 'type'], ['driver', 'คนขับ', 'text'], ['cap', 'ที่นั่ง (ไม่รวมคนขับ)', 'num'], ['leader', 'หัวหน้าคันรถ', 'text']],
     types: ['รถตู้เช่า', 'รถคริสตจักร', 'รถส่วนตัว'], ph: { name: 'เช่น รถตู้ 1', driver: 'ชื่อคนขับ', leader: 'ชื่อเล่น' } }
 };
+const SHOW_PH = { room: false, car: false };
 const usedIn = (kind, name) => REGD.rows.filter(r => !isNo(r) && String(r[RESDEF[kind].key] || '').trim() === name).length;
 function resInput(kind, k, type, val, row) {
   const d = RESDEF[kind], id = row ? `rs-${kind}-${row}-${k}` : `rsa-${kind}-${k}`;
@@ -500,35 +599,35 @@ function resInput(kind, k, type, val, row) {
   if (type === 'num') return `<input id="${id}" ${data} class="n" type="number" min="0" max="999" inputmode="numeric" value="${esc(val)}">`;
   return `<input id="${id}" ${data} value="${esc(val)}" placeholder="${esc(d.ph[k] || '')}" ${k === 'name' ? 'maxlength="40"' : ''}>`;
 }
-function resTable(kind) {
-  const d = RESDEF[kind], list = d.info(), ro = ROLE !== 'staff' && kind !== 'car';
+function resTable(kind, noAdd) {
+  const d = RESDEF[kind], all = d.info(), ph = noAdd ? [] : all.filter(x => isPhRes(kind, x)), list = SHOW_PH[kind] ? all : all.filter(x => !isPhRes(kind, x)), ro = ROLE !== 'staff' && kind !== 'car';
   const totalCap = list.reduce((a, r) => a + (Number(r.cap) || 0), 0), totalUsed = list.reduce((a, r) => a + usedIn(kind, r.name), 0);
-  const isPh = r => (kind === 'room' ? /^ห้อง \d+$/ : /^คัน \d+$/).test(r.name) && r.cap === '' && !usedIn(kind, r.name);
+  const isPh = r => isPhRes(kind, r);
   const body = list.map(r => {
     const used = usedIn(kind, r.name), left = r.cap === '' ? '' : r.cap - used;
     return `<tr>${d.cols.map(([k, , t]) => `<td>${ro ? esc(r[k] === '' ? '—' : r[k]) : resInput(kind, k, t, r[k], r.row)}</td>`).join('')}
       <td class="k">${used}${r.cap !== '' ? ' / ' + r.cap : ''}</td><td class="k left ${left !== '' && left < 0 ? 'neg' : ''}">${left === '' ? '—' : left}</td>
-      <td>${ro ? '' : `<button type="button" class="del" data-del="${kind}" data-row="${r.row}" data-name="${esc(r.name)}" ${used ? 'disabled title="ยังมีคนถูกจัดอยู่"' : ''}>ลบ</button>`}${isPh(r) ? '<div class="ph">ชื่อชั่วคราว</div>' : ''}</td></tr>`;
+      <td>${ro ? '' : `<button type="button" class="del" data-del="${kind}" data-row="${r.row}" data-name="${esc(r.name)}" ${rawUsed(kind, r.name) ? 'disabled title="ยังมีคนถูกจัดอยู่"' : ''}>ลบ</button>`}${isPh(r) ? '<div class="ph">ชื่อชั่วคราว</div>' : ''}</td></tr>`;
   }).join('');
   const add = `<div class="card resadd"><h4>เพิ่ม${d.title}ใหม่</h4><div class="g">${d.cols.map(([k, label, t]) => `<div class="f"><label for="rsa-${kind}-${k}">${label}${k === 'name' ? ' *' : ''}</label>${resInput(kind, k, t, '', 0)}</div>`).join('')}
     <div class="f"><label>&nbsp;</label><button type="button" class="btn" data-addres="${kind}">+ เพิ่ม${d.title}</button></div></div></div>`;
   return `<div class="rhead"><h3>${d.title} · ${list.length} ${kind === 'room' ? 'ห้อง' : 'คัน'} · จุรวม ${totalCap} ${d.unit} · จัดแล้ว ${totalUsed}</h3></div>
     <datalist id="rsl-${kind}">${d.types.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
     <div class="card scroll rs"><table><thead><tr>${d.cols.map(c => `<th>${c[1]}</th>`).join('')}<th>จัดแล้ว</th><th>ว่าง</th><th></th></tr></thead>
-    <tbody>${body || `<tr><td colspan="${d.cols.length + 3}">ยังไม่มี${d.title}</td></tr>`}</tbody></table></div>${add}`;
+    <tbody>${body || `<tr><td colspan="${d.cols.length + 3}">ยังไม่มี${d.title} เพิ่มได้จากช่องด้านล่าง</td></tr>`}</tbody></table></div>
+    ${ph.length ? `<p class="muted" style="margin:6px 0 0">${SHOW_PH[kind] ? 'กำลังแสดง' : 'ซ่อน'}ชื่อชั่วคราวที่ยังไม่ได้ใช้ ${ph.length} แถว (${esc(ph[0].name)}${ph.length > 1 ? ' – ' + esc(ph[ph.length - 1].name) : ''}) <button type="button" class="chip" data-showph="${kind}">${SHOW_PH[kind] ? 'ซ่อน' : 'แสดง'}</button></p>` : ''}${noAdd ? '' : add}`;
 }
 function renderSetup() {
   const s = REGD.rows.filter(r => r.confirm && !isNo(r));
-  const stay = s.filter(r => r.stay === 'ค้างคืน'), bus = s.filter(r => r.travel === 'รถคริสตจักร');
-  if (ROLE !== 'staff') {
-    $('#setup').innerHTML = `<p class="muted" style="margin-bottom:6px">เพิ่มรถที่รับคนไปค่ายได้ (เช่น รถตู้ที่ LG เช่าเอง หรือรถของสมาชิก) แล้วไปเลือก "นั่งรถคันไหน" ให้แต่ละคนในหน้ารายชื่อ · แก้ช่องไหน ระบบบันทึกทันที · เปลี่ยนชื่อรถ คนที่จัดไว้จะย้ายตาม · ลบได้เมื่อไม่มีใครนั่งคันนั้น · รถตู้ของคริสตจักรหรือคันของ LG อื่น ควรถามเจ้าของก่อนแก้</p>${resTable('car')}`;
-    return;
-  }
-  $('#setup').innerHTML = `<p class="muted" style="margin-bottom:6px">แก้ช่องไหน ระบบบันทึกทันทีเมื่อออกจากช่อง · เปลี่ยนชื่อห้องหรือรถ คนที่ถูกจัดไว้จะเปลี่ยนตามให้ · ลบได้เมื่อไม่มีใครถูกจัดอยู่</p>
-    <p class="lgsum"><span>ต้องการที่พัก <b>${stay.length}</b> คน (หญิง ${stay.filter(r => r.sex === 'หญิง').length} · ชาย ${stay.filter(r => r.sex === 'ชาย').length})</span><span>ขอไปรถคริสตจักร <b>${bus.length}</b> คน</span></p>
-    ${resTable('room')}${resTable('car')}`;
+  const stay = s.filter(r => r.stay === 'ค้างคืน');
+  const oldCars = (REGD.carInfo || []).some(x => !isPhRes('car', x));
+  $('#setup').innerHTML = `<p class="muted" style="margin-bottom:6px">แก้ช่องไหน ระบบบันทึกทันทีเมื่อออกจากช่อง · เปลี่ยนชื่อห้อง คนที่ถูกจัดไว้จะเปลี่ยนตามให้ · ลบได้เมื่อไม่มีใครถูกจัดอยู่</p>
+    <p class="lgsum"><span>ต้องการที่พัก <b>${stay.length}</b> คน (หญิง ${stay.filter(r => r.sex === 'หญิง').length} · ชาย ${stay.filter(r => r.sex === 'ชาย').length})</span></p>
+    ${resTable('room')}
+    <div class="note" style="margin-top:18px"><b>รถไม่ต้องตั้งค่าที่นี่แล้ว</b> รายการรถมาจากคนที่เลือกการเดินทางเป็น "ขับไป-รับคนได้" พร้อมจำนวนที่นั่งว่าง ดูสรุปได้ที่ รายงาน &amp; Export › ใครนั่งคันไหน</div>
+    ${oldCars ? '<p class="muted" style="margin-top:14px">รถด้านล่างเคยเพิ่มไว้ในแท็บ "รถ" ของชีต ยังใช้ได้ตามเดิม ถ้าไม่ใช้แล้วย้ายคนออกแล้วกดลบได้</p>' + resTable('car', true) : ''}`;
 }
-const applyRegd = d => { const keep = { role: ROLE }; REGD = Object.assign(d, keep); };
+const applyRegd = d => { const keep = { role: ROLE }; REGD = Object.assign(d, keep); loadedAt = Date.now(); stampLoaded(); };
 $('#setup').addEventListener('change', e => {
   const el = e.target, kind = el.dataset.rk; if (!kind) return;
   const row = Number(el.dataset.row), key = el.dataset.key, r = RESDEF[kind].info().find(x => x.row === row);
@@ -536,24 +635,25 @@ $('#setup').addEventListener('change', e => {
   if (key === 'name' && !el.value.trim()) { toast('ชื่อห้ามว่าง'); el.value = r.name; return; }
   if (key === 'name' && el.value.trim() !== r.name && usedIn(kind, r.name) && !confirm(`เปลี่ยนชื่อ "${r.name}" เป็น "${el.value.trim()}"? คนที่ถูกจัดไว้ ${usedIn(kind, r.name)} คนจะย้ายตามชื่อใหม่`)) { el.value = r.name; return; }
   el.disabled = true;
-  run('saveResource', PIN, kind, row, r.name, key, el.value).then(d => { applyRegd(d); renderSetup(); toast('บันทึกแล้ว'); refreshSumSoon(); })
+  runQ('saveResource', PIN, kind, row, r.name, key, el.value).then(d => { applyRegd(d); renderSetup(); toast('บันทึกแล้ว'); refreshSumSoon(); })
     .catch(err => { toast(err.message || 'บันทึกไม่สำเร็จ'); el.disabled = false; el.value = r[key]; });
 });
 $('#setup').addEventListener('click', e => {
-  const a = e.target.closest('[data-addres]'), x = e.target.closest('[data-del]');
+  const a = e.target.closest('[data-addres]'), x = e.target.closest('[data-del]'), sp = e.target.closest('[data-showph]');
+  if (sp) { SHOW_PH[sp.dataset.showph] = !SHOW_PH[sp.dataset.showph]; renderSetup(); return; }
   if (a) {
     const kind = a.dataset.addres, f = {};
     RESDEF[kind].cols.forEach(([k]) => { f[k] = ($('#rsa-' + kind + '-' + k) || {}).value || ''; });
     if (!f.name.trim()) { toast('กรอกชื่อก่อน'); $('#rsa-' + kind + '-name').focus(); return; }
     a.disabled = true; a.textContent = 'กำลังเพิ่ม…';
-    run('addResource', PIN, kind, f).then(d => { applyRegd(d); renderSetup(); toast('เพิ่ม ' + f.name.trim() + ' แล้ว'); refreshSumSoon(); })
+    runQ('addResource', PIN, kind, f).then(d => { applyRegd(d); renderSetup(); toast('เพิ่ม ' + f.name.trim() + ' แล้ว'); refreshSumSoon(); })
       .catch(err => { toast(err.message || 'เพิ่มไม่สำเร็จ'); a.disabled = false; a.textContent = '+ เพิ่ม' + RESDEF[kind].title; });
   }
   if (x && !x.disabled) {
     const kind = x.dataset.del, name = x.dataset.name;
     if (!confirm(`ลบ "${name}" ?`)) return;
     x.disabled = true;
-    run('deleteResource', PIN, kind, Number(x.dataset.row), name).then(d => { applyRegd(d); renderSetup(); toast('ลบ ' + name + ' แล้ว'); refreshSumSoon(); })
+    runQ('deleteResource', PIN, kind, Number(x.dataset.row), name).then(d => { applyRegd(d); renderSetup(); toast('ลบ ' + name + ' แล้ว'); refreshSumSoon(); })
       .catch(err => { toast(err.message || 'ลบไม่สำเร็จ'); x.disabled = false; });
   }
 });
@@ -574,26 +674,42 @@ document.addEventListener('click', e => {
     s.filter(r => r.stay === 'ค้างคืน').sort(bySexLg).map(r => [r.name, r.nick, r.sex, r.age, r.unit, r.lg, r.isNew ? 'ใช่' : '', r.room, r.note]));
   if (b.dataset.exp === 'cars') csvDownload(`ค่าย2027-จัดรถ-${scopeName}-${stamp}.csv`, ['การเดินทาง', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เบอร์โทร', 'หน่วย', 'LG', 'ที่นั่งว่าง (ถ้าขับไป)', 'ค้างคืน', 'คันรถที่จัด / ผู้โดยสาร'],
     s.filter(r => r.travel).sort((a, b) => String(a.travel).localeCompare(String(b.travel), 'th') || String(a.lg).localeCompare(String(b.lg), 'th')).map(r => [r.travel, r.name, r.nick, r.phone, r.unit, r.lg, r.travel === 'ขับไป-รับคนได้' ? seatsLeft(r) : '', r.stay, r.travel === 'ขับไป-รับคนได้' ? ridersFor(r).map(x => x.name).join(', ') : (r.car ? carLabel(r.car) : '')]));
+  if (b.dataset.exp === 'pay') csvDownload(`ค่าย2027-การเงิน-${scopeName}-${stamp}.csv`, ['หน่วย', 'LG', 'ชื่อ-สกุล', 'ชื่อเล่น', 'อายุ', 'ค่าลงทะเบียน (บาท)', 'สถานะจ่ายเงิน', 'วันที่จ่าย'],
+    s.filter(r => r.confirm).sort((a, b) => String(a.lg).localeCompare(String(b.lg), 'th') || String(a.name).localeCompare(String(b.name), 'th')).map(r => [r.unit, r.lg, r.name, r.nick, r.age, due(r), r.pay || 'ยังไม่จ่าย', r.paidOn]));
+  if (b.dataset.exp === 'carlist') csvDownload(`ค่าย2027-รายชื่อตามคันรถ-${stamp}.csv`, ['คันรถ', 'รายละเอียด', 'ที่นั่ง', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เบอร์โทร', 'LG'],
+    carUnits().flatMap(u => (u.driver ? [[u.name, u.sub, u.cap, u.driver.name, (u.driver.nick || '') + ' (คนขับ)', u.driver.phone, u.driver.lg]] : []).concat(u.ps.length || u.driver ? u.ps.map(x => [u.name, u.sub, u.cap, x.name, x.nick, x.phone, x.lg]) : [[u.name, u.sub, u.cap, '', '', '', '']])));
+  if (b.dataset.exp === 'roomlist') csvDownload(`ค่าย2027-รายชื่อตามห้อง-${stamp}.csv`, ['ห้อง', 'รายละเอียด', 'จุได้', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เพศ', 'อายุ', 'LG'],
+    roomUnits().flatMap(u => u.ps.length ? u.ps.map(x => [u.name, u.sub, u.cap, x.name, x.nick, x.sex, x.age, x.lg]) : [[u.name, u.sub, u.cap, '', '', '', '', '']]));
   if (b.dataset.exp === 'nogo') csvDownload(`ค่าย2027-ไม่ไป-${scopeName}-${stamp}.csv`, ['ชื่อ-สกุล', 'ชื่อเล่น', 'หน่วย', 'LG', 'เหตุผล'],
     REGD.rows.filter(r => String(r.name).trim() && (!$('#fUnit').value || r.unit === $('#fUnit').value) && (!$('#fLg').value || r.lg === $('#fLg').value) && isNo(r)).map(r => [r.name, r.nick, r.unit, r.lg, noReason(r)]));
   if (b.dataset.exp === 'miss') csvDownload(`ค่าย2027-ต้องตามข้อมูล-${scopeName}-${stamp}.csv`, ['ชื่อ-สกุล', 'ชื่อเล่น', 'หน่วย', 'LG', 'การพัก', 'การเดินทาง'],
     s.filter(r => !r.stay || !r.travel).map(r => [r.name, r.nick, r.unit, r.lg, r.stay || 'ยังไม่ระบุ', r.travel || 'ยังไม่ระบุ']));
 });
 function renderList() {
-  const rep = VIEW === 'report', setup = VIEW === 'setup';
-  $('#report').hidden = !rep; $('#setup').hidden = !setup; $('#list').hidden = rep || setup; $('#chips').hidden = rep || setup; $('#fQ').hidden = rep || setup; $('#lgsum').hidden = rep || setup;
+  const rep = VIEW === 'report', setup = VIEW === 'setup' && ROLE === 'staff';
+  $('#report').hidden = !rep; $('#setup').hidden = !setup; $('#list').hidden = rep || setup; $('#chips').hidden = rep || setup; $('#fQ').hidden = rep || setup; $('#lgsum').hidden = rep || setup; $('#payinfo').hidden = rep || setup;
   document.querySelector('#regApp .filters').hidden = setup;
   if (rep) { $('#addCard').hidden = true; renderReport(); return; }
   if (setup) { $('#addCard').hidden = true; renderSetup(); return; }
   const rows = visible();
-  const lg = $('#fLg').value, u = $('#fUnit').value;
-  const scope = REGD.rows.filter(r => String(r.name).trim() && (!u || r.unit === u) && (!lg || r.lg === lg));
-  $('#lgsum').innerHTML = `<span>รายชื่อ <b>${scope.length}</b></span><span>ตั้งใจ <b>${scope.filter(r => r.intend).length}</b></span><span>ยืนยัน <b>${scope.filter(r => r.confirm).length}</b></span><span>ค้างคืน <b>${scope.filter(r => r.confirm && r.stay === 'ค้างคืน').length}</b></span><span>ตรวจเงินแล้ว <b>${scope.filter(r => r.confirm && r.pay === 'ตรวจแล้ว').length}</b></span><span>ไม่ไป <b>${scope.filter(isNo).length}</b></span>`;
+  const lg = $('#fLg').value;
+  sumLine();
   $('#list').innerHTML = rows.length ? rows.map(personHtml).join('') : '<div class="empty card">ไม่มีรายชื่อตามตัวกรองนี้</div>';
+  stampList();
   $('#addCard').hidden = !lg;
   $('#addLg').textContent = lg;
 }
 function opt(list, v, blank) { return (blank ? '<option value="">—</option>' : '') + list.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join(''); }
+const personCls = r => `person ${r.confirm ? 'c' : ''} ${isNo(r) ? 'x' : ''}`;
+const nameHtml = r => `<b>${esc(r.name)}</b>${r.nick ? ' (' + esc(r.nick) + ')' : ''}
+        <small>${esc(r.lg)} ${r.isNew ? '<span class="badge b-new">คนใหม่</span>' : ''} ${payBadge(r.pay)} ${tripBadges(r)}</small>`;
+function carboxHtml(r) {
+  if (r.travel === DRIVE) {
+    const rd = ridersFor(r), left = seatsLeft(r);
+    return `<div class="f w3 carbox"><label>ผู้โดยสารที่จัดให้</label><div class="ride">${rd.length ? rd.map(x => `<span class="badge b-ok">${esc(x.nick || x.name)}</span>`).join(' ') : '<span class="muted">ยังไม่มี</span>'} <span class="${left < 0 ? 'over' : 'muted'}">· ${seatTxt(left)}</span></div>${!(Number(r.seats) > 0) ? '<small class="hint">ใส่ "ที่นั่งว่าง" ด้านบน คนอื่นจึงจะเลือกนั่งรถคันนี้ได้</small>' : ''}</div>`;
+  }
+  return `<div class="f w3 carbox"><label for="i${r.row}car">นั่งรถคันไหน (จัดรถ)</label><select id="i${r.row}car" data-k="car">${carOptions(r)}</select><small class="hint">รายการรถมาจากคนที่เลือกการเดินทางเป็น "ขับไป-รับคนได้" · ไม่เจอรถที่ต้องการ ให้เจ้าของรถเลือกแบบนั้นแล้วใส่ที่นั่งว่าง</small></div>`;
+}
 function personHtml(r) {
   const isOpen = open === r.row;
   const staff = ROLE === 'staff';
@@ -602,12 +718,11 @@ function personHtml(r) {
   const inp = (k, type, extra) => `<input id="i${r.row}${k}" data-k="${k}" type="${type || 'text'}" value="${esc(r[k])}" ${extra || ''}>`;
   const sel = (k, list, blank) => `<select id="i${r.row}${k}" data-k="${k}">${opt(list, r[k], blank)}</select>`;
   const no = isNo(r);
-  return `<div class="person ${r.confirm ? 'c' : ''} ${no ? 'x' : ''}" data-row="${r.row}">
+  return `<div class="${personCls(r)}" data-row="${r.row}">
     <div class="prow">
-      <button class="pname" data-act="open" aria-expanded="${isOpen}"><b>${esc(r.name)}</b>${r.nick ? ' (' + esc(r.nick) + ')' : ''}
-        <small>${esc(r.lg)} ${r.isNew ? '<span class="badge b-new">คนใหม่</span>' : ''} ${payBadge(r.pay)} ${tripBadges(r)}</small></button>
-      <button class="tg" data-tg="intend" aria-pressed="${r.intend}">${CHECK}ตั้งใจ</button>
-      <button class="tg cf" data-tg="confirm" aria-pressed="${r.confirm}">${CHECK}ยืนยัน</button>
+      <button class="pname" data-act="open" aria-expanded="${isOpen}">${nameHtml(r)}</button>
+      <button class="tg" data-tg="intend" aria-pressed="${!!r.intend}">${CHECK}ตั้งใจ</button>
+      <button class="tg cf" data-tg="confirm" aria-pressed="${!!r.confirm}">${CHECK}ยืนยัน</button>
       <button class="tg no" data-no aria-pressed="${no}">✕ ไม่ไป</button>
     </div>
     ${isOpen ? `<div class="detail">
@@ -616,11 +731,9 @@ function personHtml(r) {
       ${fld('sex', 'เพศ', sel('sex', ['หญิง', 'ชาย'], true))}${fld('age', 'อายุ', inp('age', 'number', 'min="0" max="120"'))}
       ${fld('phone', 'เบอร์โทร', inp('phone', 'tel'))}
       ${fld('stay', 'การพัก', sel('stay', ['ค้างคืน', 'ไม่ค้าง'], true))}
-      ${fld('travel', 'การเดินทาง', sel('travel', ['รถคริสตจักร', 'ไปเอง', 'ขับไป-รับคนได้'], true))}
+      ${fld('travel', 'การเดินทาง', sel('travel', ['รถคริสตจักร', 'ไปเอง', DRIVE], true))}
       ${fld('seats', 'ที่นั่งว่าง (ถ้าขับไป)', inp('seats', 'number', 'min="0" max="15"'))}
-      ${r.travel === 'ขับไป-รับคนได้'
-        ? `<div class="f w3 carbox"><label>ผู้โดยสารที่จัดให้</label><div class="ride">${ridersFor(r).length ? ridersFor(r).map(x => `<span class="badge b-ok">${esc(x.nick || x.name)}</span>`).join(' ') : '<span class="muted">ยังไม่มี</span>'} <span class="muted">· ว่าง ${seatsLeft(r)} ที่</span></div></div>`
-        : fld('car', 'นั่งรถคันไหน (จัดรถ)', `<select id="i${r.row}car" data-k="car">${carOptions(r)}</select>`, 'w3 carbox')}
+      ${carboxHtml(r)}
       ${fld('emergency', 'ผู้ติดต่อฉุกเฉิน (ชื่อ/เบอร์)', inp('emergency'), 'w3')}
       ${fld('health', 'โรคประจำตัว / ยา', inp('health'), 'w2')}${fld('allergy', 'แพ้อาหาร / ทานไม่ได้', inp('allergy'))}
       ${fld('fee', 'ค่าลงทะเบียน (บาท)', inp('fee', 'number', 'min="0"'))}${fld('pay', 'สถานะจ่ายเงิน', sel('pay', pays))}
@@ -634,76 +747,175 @@ function personHtml(r) {
     </div>` : ''}
   </div>`;
 }
-const findRow = row => REGD.rows.find(r => r.row === row);
-function save(row, key, value, prevName) {
-  const r = findRow(row);
-  const msg = document.getElementById('s' + row);
-  if (msg) { msg.className = 'saved'; msg.textContent = 'กำลังบันทึก…'; }
-  return run('saveField', PIN, row, prevName != null ? prevName : r.name, key, value).then(nr => {
-    Object.assign(r, nr);
-    const m2 = document.getElementById('s' + row); if (m2) { m2.className = 'saved'; m2.textContent = 'บันทึกแล้ว'; }
-    if (key === 'car' || key === 'travel' || key === 'seats') renderList(); else if (key === 'intend' || key === 'confirm' || key === 'note' || key === 'pay' || key === 'stay' || key === 'name' || key === 'nick' || key === 'isNew') rerenderPerson(row);
-    refreshSumSoon();
-  }).catch(e => {
-    toast(e.message || 'บันทึกไม่สำเร็จ');
-    const m2 = document.getElementById('s' + row); if (m2) { m2.className = 'saved err'; m2.textContent = e.message || 'บันทึกไม่สำเร็จ'; }
-    rerenderPerson(row);
-  });
-}
-function rerenderPerson(row) {
-  const el = document.querySelector(`.person[data-row="${row}"]`);
-  if (!el) return;
-  const active = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.k;
-  el.outerHTML = personHtml(findRow(row));
-  if (active) { const f = document.getElementById('i' + row + active); if (f) f.focus(); }
+const findRow = row => REGD && REGD.rows.find(r => r.row === row);
+function sumLine() {
   const lg = $('#fLg').value, u = $('#fUnit').value;
   const scope = REGD.rows.filter(r => String(r.name).trim() && (!u || r.unit === u) && (!lg || r.lg === lg));
   $('#lgsum').innerHTML = `<span>รายชื่อ <b>${scope.length}</b></span><span>ตั้งใจ <b>${scope.filter(r => r.intend).length}</b></span><span>ยืนยัน <b>${scope.filter(r => r.confirm).length}</b></span><span>ค้างคืน <b>${scope.filter(r => r.confirm && r.stay === 'ค้างคืน').length}</b></span><span>ตรวจเงินแล้ว <b>${scope.filter(r => r.confirm && r.pay === 'ตรวจแล้ว').length}</b></span><span>ไม่ไป <b>${scope.filter(isNo).length}</b></span>`;
 }
+function stampList() {
+  document.querySelectorAll('#list .person').forEach(el => {
+    const r = findRow(Number(el.dataset.row)); if (!r) return;
+    el.querySelector('.pname')._h = nameHtml(r);
+    const cb = el.querySelector('.carbox'); if (cb) cb._h = carboxHtml(r);
+    const rs = el.querySelector('select[data-k=room]'); if (rs) rs._h = resOptions('room', r);
+  });
+}
+/* อัปเดตหน้าจอเฉพาะส่วนที่เปลี่ยน โดยไม่สร้างช่องกรอกใหม่ (กันข้อความที่กำลังพิมพ์หาย)
+   sync = เรียกจากการกดของผู้ใช้เอง จึงอัปเดตตัวเลือกในช่องที่กำลังโฟกัสได้ */
+function patchAll(sync) {
+  if (!REGD || VIEW !== 'list') return;
+  const act = document.activeElement;
+  document.querySelectorAll('#list .person').forEach(el => {
+    const r = findRow(Number(el.dataset.row)); if (!r) return;
+    el.className = personCls(r);
+    const pn = el.querySelector('.pname'), nh = nameHtml(r);
+    if (pn._h !== nh) { pn.innerHTML = nh; pn._h = nh; }
+    el.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', !!r[b.dataset.tg]));
+    el.querySelector('[data-no]').setAttribute('aria-pressed', isNo(r));
+    const cb = el.querySelector('.carbox');
+    if (cb) {
+      const ch = carboxHtml(r), cs = cb.querySelector('select');
+      if (cb._h !== ch) {                    // เปลี่ยนเฉพาะเมื่อเนื้อหาต่างจากเดิม
+        if (!cb.contains(act)) { cb.outerHTML = ch; el.querySelector('.carbox')._h = ch; }
+        else if (sync && cs && r.travel !== DRIVE) { cs.innerHTML = carOptions(r); cb._h = ch; }
+      }
+    }
+    const rs = el.querySelector('select[data-k=room]');
+    if (rs) { const rh = resOptions('room', r); if (rs._h !== rh && (rs !== act || sync)) { rs.innerHTML = rh; rs._h = rh; } }
+    el.querySelectorAll('.detail input[data-k]').forEach(i => {
+      if (i === act) return;
+      const k = i.dataset.k, v = String(k === 'noreason' ? noReason(r) : (r[k] == null ? '' : r[k]));
+      if (i.value !== v) i.value = v;
+    });
+  });
+  sumLine();
+}
+/* คิวบันทึก: ส่งทีละรายการตามลำดับ กันคำตอบจากระบบกลับมาสลับกันแล้วข้อมูลบนจอเพี้ยน */
+let Q = Promise.resolve(), pending = 0, syncT;
+function setSync(ok) {
+  const s = $('#sync'); clearTimeout(syncT);
+  if (pending > 0) { s.hidden = false; s.className = 'sync'; s.textContent = `กำลังบันทึก… (${pending})`; return; }
+  s.hidden = false; s.className = ok === false ? 'sync err' : 'sync ok'; s.textContent = ok === false ? 'บันทึกไม่สำเร็จ ลองอีกครั้ง' : 'บันทึกแล้ว ✓';
+  syncT = setTimeout(() => { s.hidden = true; }, ok === false ? 5000 : 1600);
+}
+const runQ = (...a) => { const p = Q.then(() => run(...a)); Q = p.catch(() => {}); return p; };
+function commit(row, key, value) {
+  const r = findRow(row); if (!r) return Promise.resolve(false);
+  if (r._n == null) r._n = r.name;          // ชื่อที่ระบบหลังบ้านรู้จักล่าสุด ใช้ยืนยันว่าเขียนถูกแถว
+  const prev = r[key];
+  r[key] = value;                           // แสดงผลทันที ถ้าบันทึกไม่สำเร็จจะย้อนกลับ
+  r._p = (r._p || 0) + 1; pending++; setSync();
+  const msg = document.getElementById('s' + row); if (msg) { msg.className = 'saved'; msg.textContent = 'กำลังบันทึก…'; }
+  const p = Q.then(() => run('saveField', PIN, row, r._n, key, value)).then(nr => {
+    r._n = nr.name; r._p--;
+    if (!r._p) Object.assign(r, nr); else r[key] = nr[key];
+    return true;
+  }, e => {
+    r._p--; r[key] = prev;
+    const m = e.message || 'บันทึกไม่สำเร็จ'; toast(m);
+    const m2 = document.getElementById('s' + row); if (m2) { m2.className = 'saved err'; m2.textContent = m; }
+    if (/โหลดใหม่/.test(m)) setTimeout(() => reload(false, true), 300);
+    return false;
+  });
+  Q = p.then(ok => {
+    pending--; setSync(ok);
+    try {
+      if (ok) { const m2 = document.getElementById('s' + row); if (m2 && !pending) { m2.className = 'saved'; m2.textContent = 'บันทึกแล้ว'; } }
+      patchAll(false); refreshSumSoon();
+    } catch (err) {}
+    return ok;
+  });
+  return Q;
+}
+window.addEventListener('beforeunload', e => { if (pending > 0) { e.preventDefault(); e.returnValue = ''; } });
+/* โหลดข้อมูลล่าสุดจากชีต (คนอื่นอาจแก้อยู่พร้อมกัน) */
+let loadedAt = 0, reloading = false;
+function stampLoaded() { const d = new Date(loadedAt); $('#loadedAt').textContent = loadedAt ? `ข้อมูล ณ ${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')} น.` : ''; }
+function reload(manual, force) {
+  if (!PIN || !REGD || reloading) return Promise.resolve();
+  if (manual && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  reloading = true; $('#refresh').disabled = true;
+  return runQ('getRows', PIN).then(d => {
+    if (pending) return;                    // มีการแก้ระหว่างโหลด รอรอบหน้า
+    const a = document.activeElement, typing = a && a.closest && a.closest('#list .detail, #setup, #addCard');
+    applyRegd(d); loadedAt = Date.now();
+    if (!typing || manual || force) renderList(); else patchAll(false);
+    if (manual) toast('อัปเดตข้อมูลล่าสุดแล้ว');
+  }).catch(e => { if (manual) toast(e.message || 'โหลดไม่สำเร็จ'); }).then(() => { reloading = false; $('#refresh').disabled = false; stampLoaded(); });
+}
+$('#refresh').addEventListener('click', () => reload(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && REGD && !pending && Date.now() - loadedAt > 120000) reload(false); });
 let sumT;
 const refreshSumSoon = () => { clearTimeout(sumT); sumT = setTimeout(loadPublic, 4000); };
+const defaultFee = r => (r.age !== '' && r.age != null && Number(r.age) <= 12) ? FEE.kid : FEE.adult;
+const noFee = r => r.fee === '' || r.fee == null;
+function releaseRiders(list, d) {
+  if (!list.length) return;
+  list.forEach(x => commit(x.row, 'car', ''));
+  toast(`ย้ายผู้โดยสาร ${list.length} คนออกจากรถของ ${d.nick || d.name} แล้ว กรุณาจัดรถให้ใหม่`);
+}
+const refocus = sel => { const f = document.querySelector(sel); if (f) f.focus(); };
 $('#list').addEventListener('click', e => {
   const p = e.target.closest('.person'); if (!p) return;
-  const row = Number(p.dataset.row), r = findRow(row);
+  const row = Number(p.dataset.row), r = findRow(row); if (!r) return;
   const tg = e.target.closest('[data-tg]');
   if (e.target.closest('[data-no]')) {
-    if (isNo(r)) { r.note = ''; save(row, 'note', ''); renderList(); return; }
-    r.note = 'ไม่ไป: ';
-    save(row, 'note', 'ไม่ไป: ');
-    if (r.confirm) { r.confirm = false; save(row, 'confirm', false); }
-    if (r.intend) { r.intend = false; save(row, 'intend', false); }
+    if (isNo(r)) { commit(row, 'note', ''); renderList(); refocus(`.person[data-row="${row}"] [data-no]`); return; }
+    const riders = r.travel === DRIVE ? ridersFor(r) : [];
+    commit(row, 'note', 'ไม่ไป: ');
+    if (r.confirm) commit(row, 'confirm', false);
+    if (r.intend) commit(row, 'intend', false);
+    if (r.car) commit(row, 'car', '');
+    if (r.room && ROLE === 'staff') commit(row, 'room', '');
+    releaseRiders(riders, r);
     open = row; renderList();
-    setTimeout(() => { const i = document.getElementById('i' + row + 'noreason'); if (i) i.focus(); }, 50);
+    setTimeout(() => refocus('#i' + row + 'noreason'), 50);
     return;
   }
   if (tg) {
-    const k = tg.dataset.tg, v = !r[k];
-    if (v && isNo(r)) { r.note = ''; save(row, 'note', ''); setTimeout(() => rerenderPerson(row), 0); }
-    r[k] = v; tg.setAttribute('aria-pressed', v);
-    if (k === 'confirm' && v && !r.intend) { r.intend = true; save(row, 'intend', true); }
-    save(row, k, v);
+    const k = tg.dataset.tg, v = !r[k], wasNo = isNo(r);
+    if (v && wasNo) commit(row, 'note', '');
+    if (k === 'confirm' && v && !r.intend) commit(row, 'intend', true);
+    commit(row, k, v);
+    if (k === 'confirm' && v && noFee(r)) commit(row, 'fee', defaultFee(r));
+    if (v && wasNo) { renderList(); refocus(`.person[data-row="${row}"] [data-tg="${k}"]`); } else patchAll(true);
     return;
   }
-  if (e.target.closest('[data-act=open]')) { open = open === row ? null : row; renderList(); }
+  if (e.target.closest('[data-act=open]')) { open = open === row ? null : row; renderList(); refocus(`.person[data-row="${row}"] .pname`); }
 });
 $('#list').addEventListener('change', e => {
-  const k = e.target.dataset.k; if (!k) return;
-  const row = Number(e.target.closest('.person').dataset.row), r = findRow(row);
-  let v = e.target.value;
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const row = Number(el.closest('.person').dataset.row), r = findRow(row); if (!r) return;
+  let v = el.value;
   if (k === 'isNew') v = v === 'true';
-  if (k === 'noreason') { r.note = 'ไม่ไป: ' + v.trim(); save(row, 'note', r.note); return; }
-  if (k === 'name' && !v.trim()) { toast('ชื่อห้ามว่าง'); e.target.value = r.name; return; }
-  const prevName = r.name;
-  save(row, k, v, prevName);
+  if (k === 'noreason') { commit(row, 'note', 'ไม่ไป: ' + v.trim()); patchAll(true); return; }
+  if (k === 'name') {
+    v = v.trim();
+    if (!v) { toast('ชื่อห้ามว่าง'); el.value = r.name; return; }
+    if (v === String(r.name).trim()) return;
+    const riders = r.travel === DRIVE ? ridersFor(r) : [];
+    commit(row, 'name', v).then(ok => { if (ok && riders.length) { riders.forEach(x => commit(x.row, 'car', DRV + v)); patchAll(false); } });
+    patchAll(true); return;
+  }
+  if (k === 'travel' && r.travel === DRIVE && v !== DRIVE) {
+    const riders = ridersFor(r);
+    commit(row, k, v); releaseRiders(riders, r); patchAll(true); return;
+  }
+  commit(row, k, v);
+  if (k === 'pay' && (v === 'ตรวจแล้ว' || v === 'จ่ายแล้ว รอตรวจ') && noFee(r)) commit(row, 'fee', defaultFee(r));
+  patchAll(true);
 });
 $('#addForm').addEventListener('submit', e => {
   e.preventDefault();
   const lg = $('#fLg').value; const meta = REGD.lgs.find(x => x.lg === lg);
   const name = $('#aName').value.trim(); if (!name || !meta) return;
-  run('addPerson', PIN, meta.unit, lg, name, $('#aNick').value.trim()).then(nr => {
+  if (REGD.rows.some(x => String(x.name).trim() === name) && !confirm(`มีชื่อ "${name}" อยู่ในรายชื่อแล้ว (อาจอยู่ LG อื่น) จะเพิ่มซ้ำหรือไม่?`)) return;
+  const btn = e.target.querySelector('button'); btn.disabled = true;
+  runQ('addPerson', PIN, meta.unit, lg, name, $('#aNick').value.trim()).then(nr => {
     const ex = findRow(nr.row); if (ex) Object.assign(ex, nr); else REGD.rows.push(nr);
     $('#aName').value = ''; $('#aNick').value = ''; open = nr.row; renderList(); toast('เพิ่ม ' + name + ' แล้ว'); refreshSumSoon();
-  }).catch(err => toast(err.message || 'เพิ่มไม่สำเร็จ'));
+  }).catch(err => toast(err.message || 'เพิ่มไม่สำเร็จ')).then(() => { btn.disabled = false; });
 });
 
 loadPublic();
