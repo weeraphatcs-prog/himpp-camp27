@@ -16,6 +16,9 @@ button,input,select,textarea{font:inherit}
 .top .kick{color:var(--teal);font-weight:600;font-size:14px}
 .top h1{color:#fff;font-size:clamp(24px,4vw,34px)}
 .top .meta{color:#c9d6f2;font-size:15px;margin:4px 0 14px}
+.top h1 .theme{display:inline-block;color:var(--teal);margin-left:6px;white-space:nowrap}
+.top .tagline{color:#fff;font-family:'Kanit',sans-serif;font-weight:600;font-size:16px;letter-spacing:0;margin-top:2px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:15px}.flow span{background:var(--tint);border-radius:999px;padding:4px 14px;color:var(--ink)}.flow b{font-family:'Kanit',sans-serif;font-weight:600}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;background:none;border:0;color:#c9d6f2;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
@@ -154,7 +157,8 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
 <body>
 <header class="top">
   <div class="kick">HIM Phuping NEW YEAR CAMP 2027</div>
-  <h1>ค่ายปีใหม่ 2027</h1>
+  <h1>ค่ายปีใหม่ 2027 <span class="theme">AWAKE · ตื่น</span></h1>
+  <div class="tagline">Reflect. Refresh. Run.</div>
   <div class="meta" id="meta">ศุกร์ 8 – เสาร์ 9 ม.ค. 2027 · ภูอิงฟ้า รีสอร์ท อ.แม่ริม</div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="overview" aria-selected="true">ภาพรวม</button>
@@ -343,12 +347,13 @@ function renderPublic() {
     <div class="h2row"><h2>แยกตาม LG</h2></div>
     <div class="card scroll"><table><thead><tr><th>LG</th><th>หน่วย</th><th class="n">รายชื่อ</th><th class="n">ตั้งใจ</th><th class="n">ยืนยัน</th><th class="n">คนใหม่</th><th class="n">จ่ายแล้ว</th></tr></thead><tbody>${lgRows}</tbody></table></div>`;
   let day = '', html = '';
-  PUB.program.forEach(r => {
+  PUB.program.filter(r => r[1] !== 'เวลา').forEach(r => {
     if (r[0] && r[0] !== day) { if (day) html += '</div>'; day = r[0]; html += `<div class="card day"><h3>${esc(day)}</h3>`; }
     html += `<div class="slot"><div class="t">${esc(r[1])}</div><div>${esc(r[2])}${r[3] ? `<div class="w">${esc(r[3])}</div>` : ''}</div></div>`;
   });
   if (day) html += '</div>';
-  $('#program').innerHTML = `<div class="h2row"><h2>โปรแกรมร่าง</h2><span class="muted">ปรับได้ตามที่ทีมสรุป</span></div>${html || '<div class="empty">ยังไม่มีโปรแกรม</div>'}`;
+  $('#program').innerHTML = `<div class="h2row"><h2>โปรแกรม · AWAKE 2027</h2><span class="muted">ฉบับร่าง ปรับได้ตามที่ทีมสรุป</span></div>
+    <div class="flow"><span>ดึก · ส่องกระจก <b>REFLECT</b></span><span>เช้า · ล้างหน้า <b>REFRESH</b></span><span>บ่าย · ออกไปวิ่งเล่น <b>RUN</b></span><span>พระธรรมประจำค่าย 1 เธสะโลนิกา 5:5–11</span></div>${html || '<div class="empty">ยังไม่มีโปรแกรม</div>'}`;
   const tbl = (id, title, note, hdr, rows, numCols) => {
     $('#' + id).innerHTML = `<div class="h2row"><h2>${title}</h2><span class="muted">${note}</span></div>` + (rows.length
       ? `<div class="card scroll"><table><thead><tr>${hdr.map((h, i) => `<th class="${numCols.includes(i) ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${hdr.map((h, i) => `<td class="${numCols.includes(i) ? 'n' : ''}">${esc(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
