@@ -510,8 +510,8 @@ function renderReport() {
   const nogo = REGD.rows.filter(r => String(r.name).trim() && (!u0 || r.unit === u0) && (!lg0 || r.lg === lg0) && isNo(r));
   const noRows = nogo.map(r => row([r.name, r.nick, r.lg, noReason(r) || '—'])).join('');
   const missRows = miss.map(r => row([r.name, r.nick, r.lg, r.stay || 'ยังไม่ระบุ', r.travel || 'ยังไม่ระบุ'])).join('');
-  /* การเงิน: นับเฉพาะคนที่ยืนยันแล้ว */
-  const pay = payGroups(s.filter(r => r.confirm)), pt = pay.total;
+  /* การเงิน: คนที่ยืนยันแล้ว + คนที่จ่ายเงินแล้วแต่ยังไม่ยืนยัน */
+  const pay = payGroups(payScope()), pt = pay.total;
   const payRows = pay.list.map(g => `<tr><td>${esc(g.lg)}</td><td class="n">${g.n}</td><td class="n">${num(g.due)}</td><td class="n">${num(g.wait)}</td><td class="n">${num(g.ok)}</td><td class="n ${g.due - g.wait - g.ok > 0 ? 'owe' : ''}">${num(g.due - g.wait - g.ok)}</td><td class="n">${g.ex || ''}</td></tr>`).join('')
     + (pay.list.length > 1 ? `<tr class="grp"><td>รวม</td><td class="n">${pt.n}</td><td class="n">${num(pt.due)}</td><td class="n">${num(pt.wait)}</td><td class="n">${num(pt.ok)}</td><td class="n">${num(pt.due - pt.wait - pt.ok)}</td><td class="n">${pt.ex || ''}</td></tr>` : '');
   /* ใครนั่งคันไหน / พักห้องไหน */
@@ -551,11 +551,14 @@ function renderReport() {
     <p class="muted">ไฟล์ CSV เปิดด้วย Excel หรือ Google Sheets ได้ · มีชื่อและเบอร์โทรสมาชิก ส่งเฉพาะทีมที่เกี่ยวข้อง</p>`;
 }
 const due = r => r.pay === 'ยกเว้น/ทุน' ? 0 : (Number(r.fee) || defaultFee(r));
+const hasPaid = r => r.pay === 'ตรวจแล้ว' || r.pay === 'จ่ายแล้ว รอตรวจ';
+const payScope = () => { const u = $('#fUnit').value, l = $('#fLg').value;
+  return REGD.rows.filter(r => String(r.name).trim() && (!u || r.unit === u) && (!l || r.lg === l) && (r.confirm || hasPaid(r))); };
 function payGroups(list) {
   const m = {}, total = { n: 0, due: 0, wait: 0, ok: 0, ex: 0 };
   list.forEach(r => {
     const g = m[r.lg] = m[r.lg] || { lg: r.lg, n: 0, due: 0, wait: 0, ok: 0, ex: 0 }, d = due(r);
-    [g, total].forEach(t => { t.n++; t.due += d; if (r.pay === 'จ่ายแล้ว รอตรวจ') t.wait += d; else if (r.pay === 'ตรวจแล้ว') t.ok += d; else if (r.pay === 'ยกเว้น/ทุน') t.ex++; });
+    [g, total].forEach(t => { if (r.confirm) t.n++; t.due += d; if (r.pay === 'จ่ายแล้ว รอตรวจ') t.wait += d; else if (r.pay === 'ตรวจแล้ว') t.ok += d; else if (r.pay === 'ยกเว้น/ทุน') t.ex++; });
   });
   return { list: Object.values(m).sort((a, b) => String(a.lg).localeCompare(String(b.lg), 'th')), total };
 }
@@ -679,8 +682,8 @@ document.addEventListener('click', e => {
     s.filter(r => r.stay === 'ค้างคืน').sort(bySexLg).map(r => [r.name, r.nick, r.sex, r.age, r.unit, r.lg, r.isNew ? 'ใช่' : '', r.room, r.note]));
   if (b.dataset.exp === 'cars') csvDownload(`ค่าย2027-จัดรถ-${scopeName}-${stamp}.csv`, ['การเดินทาง', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เบอร์โทร', 'หน่วย', 'LG', 'ที่นั่งว่าง (ถ้าขับไป)', 'ค้างคืน', 'คันรถที่จัด / ผู้โดยสาร'],
     s.filter(r => r.travel).sort((a, b) => String(a.travel).localeCompare(String(b.travel), 'th') || String(a.lg).localeCompare(String(b.lg), 'th')).map(r => [r.travel, r.name, r.nick, r.phone, r.unit, r.lg, r.travel === 'ขับไป-รับคนได้' ? seatsLeft(r) : '', r.stay, r.travel === 'ขับไป-รับคนได้' ? ridersFor(r).map(x => x.name).join(', ') : (r.car ? carLabel(r.car) : '')]));
-  if (b.dataset.exp === 'pay') csvDownload(`ค่าย2027-การเงิน-${scopeName}-${stamp}.csv`, ['หน่วย', 'LG', 'ชื่อ-สกุล', 'ชื่อเล่น', 'อายุ', 'ค่าลงทะเบียน (บาท)', 'สถานะจ่ายเงิน', 'วันที่จ่าย'],
-    s.filter(r => r.confirm).sort((a, b) => String(a.lg).localeCompare(String(b.lg), 'th') || String(a.name).localeCompare(String(b.name), 'th')).map(r => [r.unit, r.lg, r.name, r.nick, r.age, due(r), r.pay || 'ยังไม่จ่าย', r.paidOn]));
+  if (b.dataset.exp === 'pay') csvDownload(`ค่าย2027-การเงิน-${scopeName}-${stamp}.csv`, ['หน่วย', 'LG', 'ชื่อ-สกุล', 'ชื่อเล่น', 'อายุ', 'ค่าลงทะเบียน (บาท)', 'สถานะจ่ายเงิน', 'วันที่จ่าย', 'ยืนยัน'],
+    payScope().sort((a, b) => String(a.lg).localeCompare(String(b.lg), 'th') || String(a.name).localeCompare(String(b.name), 'th')).map(r => [r.unit, r.lg, r.name, r.nick, r.age, due(r), r.pay || 'ยังไม่จ่าย', r.paidOn, r.confirm ? 'ใช่' : 'ยังไม่ยืนยัน']));
   if (b.dataset.exp === 'carlist') csvDownload(`ค่าย2027-รายชื่อตามคันรถ-${stamp}.csv`, ['คันรถ', 'รายละเอียด', 'ที่นั่ง', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เบอร์โทร', 'LG'],
     carUnits().flatMap(u => (u.driver ? [[u.name, u.sub, u.cap, u.driver.name, (u.driver.nick || '') + ' (คนขับ)', u.driver.phone, u.driver.lg]] : []).concat(u.ps.length || u.driver ? u.ps.map(x => [u.name, u.sub, u.cap, x.name, x.nick, x.phone, x.lg]) : [[u.name, u.sub, u.cap, '', '', '', '']])));
   if (b.dataset.exp === 'roomlist') csvDownload(`ค่าย2027-รายชื่อตามห้อง-${stamp}.csv`, ['ห้อง', 'รายละเอียด', 'จุได้', 'ชื่อ-สกุล', 'ชื่อเล่น', 'เพศ', 'อายุ', 'LG'],
@@ -855,6 +858,19 @@ let sumT;
 const refreshSumSoon = () => { clearTimeout(sumT); sumT = setTimeout(loadPublic, 4000); };
 const defaultFee = r => (r.age !== '' && r.age != null && Number(r.age) <= 12) ? FEE.kid : FEE.adult;
 const noFee = r => r.fee === '' || r.fee == null;
+/* ตรวจเงินแล้ว: เปลี่ยนเป็นยืนยันให้เลย แล้วแจ้งเตือนเมื่อบันทึกสำเร็จ */
+function verified(row, r, saved) {
+  const who = r.nick ? `${r.name} (${r.nick})` : r.name, no = isNo(r), was = r.confirm, jobs = [saved];
+  if (!no) {
+    if (!r.intend) jobs.push(commit(row, 'intend', true));
+    if (!r.confirm) jobs.push(commit(row, 'confirm', true));
+  }
+  Promise.all(jobs).then(oks => {
+    if (oks.some(ok => ok === false)) return alert(`บันทึกไม่ครบ: ${who}\nกรุณากดรีเฟรชแล้วตรวจสอบอีกครั้ง`);
+    alert(`ตรวจเงินแล้ว: ${who}\nยอด ${num(due(r))} บาท\n` + (no ? '⚠️ คนนี้แจ้ง "ไม่ไป" ไว้ ระบบจึงยังไม่เปลี่ยนเป็นยืนยัน กรุณาสอบถามอีกครั้ง'
+      : was ? 'สถานะ: ยืนยันเข้าร่วมแล้ว' : 'ระบบเปลี่ยนสถานะเป็น "ยืนยัน" ให้แล้ว'));
+  });
+}
 function releaseRiders(list, d) {
   if (!list.length) return;
   list.forEach(x => commit(x.row, 'car', ''));
@@ -907,7 +923,8 @@ $('#list').addEventListener('change', e => {
     const riders = ridersFor(r);
     commit(row, k, v); releaseRiders(riders, r); patchAll(true); return;
   }
-  commit(row, k, v);
+  const saved = commit(row, k, v);
+  if (k === 'pay' && v === 'ตรวจแล้ว') verified(row, r, saved);
   if (k === 'pay' && (v === 'ตรวจแล้ว' || v === 'จ่ายแล้ว รอตรวจ') && noFee(r)) commit(row, 'fee', defaultFee(r));
   patchAll(true);
 });
