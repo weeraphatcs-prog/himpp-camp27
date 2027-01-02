@@ -90,6 +90,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tcard h3{font-size:16px;line-height:1.35}
 .tcard .ppl{display:flex;flex-wrap:wrap;gap:6px}
 .tcard .chip{font-size:14px;background:var(--alt);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:2px 10px;white-space:nowrap;min-height:0;cursor:default}
+.tcard .when{flex-basis:100%;font-size:13px;color:var(--muted,#52607a);line-height:1.4}
 .tcard .chip.u{background:var(--tint);border-color:transparent;color:var(--blue)}
 @media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tgrid{gap:10px}.tcard{grid-template-columns:30px minmax(0,1fr);gap:8px 8px;padding:12px}.tcard .ic{grid-row:auto;width:30px;height:30px;font-size:15px}.tcard .ppl{grid-column:1/-1}.tcard h3{font-size:15px}.tcard .chip{font-size:13px;padding:2px 8px}}
@@ -215,20 +216,22 @@ details.past summary{cursor:pointer;padding:4px 0 10px;min-height:32px}
   </section>
   <section id="program" hidden><div class="loading">กำลังโหลด…</div></section>
   <section id="team" hidden>
-    <div class="h2row" style="margin-top:4px"><h2>ผู้รับผิดชอบแต่ละฝ่าย</h2><span class="muted">12 ฝ่าย · มีคำถามเรื่องไหน ติดต่อฝ่ายนั้นได้เลย</span></div>
+    <div class="h2row" style="margin-top:4px"><h2>ผู้รับผิดชอบแต่ละฝ่าย</h2><span class="muted">14 ฝ่าย · มีคำถามเรื่องไหน ติดต่อฝ่ายนั้นได้เลย</span></div>
     <div class="tgrid">
-      <article class="tcard"><span class="ic" aria-hidden="true">🏕</span><h3>สถานที่ / สวัสดิการ</h3><div class="ppl"><span class="chip">โหน่ง</span><span class="chip">ชัย</span><span class="chip">ออมสิน</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🏕</span><h3>สถานที่ / สวัสดิการ</h3><div class="ppl"><span class="chip">โหน่ง</span><span class="chip u">หน่วย Youth B</span></div></article>
       <article class="tcard"><span class="ic" aria-hidden="true">🩹</span><h3>ปฐมพยาบาล</h3><div class="ppl"><span class="chip">ปริม</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">🚐</span><h3>รถ / ความปลอดภัย</h3><div class="ppl"><span class="chip">หนุ่ม</span><span class="chip">ไม้</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">🍲</span><h3>อาหาร</h3><div class="ppl"><span class="chip">อุ๊</span><span class="chip u">หน่วย NF</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🚐</span><h3>รถ / ความปลอดภัย</h3><div class="ppl"><span class="chip">ชัย</span><span class="chip">ออมสิน</span><span class="chip u">หน่วย Youth B</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🍲</span><h3>อาหาร</h3><div class="ppl"><span class="chip">อุ๊</span><span class="chip u">หน่วย NF</span><span class="chip u">หน่วย YP</span></div></article>
       <article class="tcard"><span class="ic" aria-hidden="true">📝</span><h3>ทะเบียน</h3><div class="ppl"><span class="chip">มิลค์ (เยาวลักษณ์)</span></div></article>
       <article class="tcard"><span class="ic" aria-hidden="true">💰</span><h3>การเงิน</h3><div class="ppl"><span class="chip">ก้อย</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">📋</span><h3>โปรแกรม</h3><div class="ppl"><span class="chip">เดียร์</span><span class="chip">เบ๊น</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">📋</span><h3>โปรแกรม</h3><div class="ppl"><span class="chip">เบ๊น</span><span class="chip u">หน่วย Youth A</span><span class="chip u">ฝ่ายอภิบาล</span></div></article>
       <article class="tcard"><span class="ic" aria-hidden="true">👥</span><h3>กลุ่มย่อย</h3><div class="ppl"><span class="chip u">หัวหน้ากลุ่มทุกกลุ่ม</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">🎤</span><h3>MC</h3><div class="ppl"><span class="chip">ช้าง</span><span class="chip">อั๋น</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">🎉</span><h3>นันทนาการ</h3><div class="ppl"><span class="chip">ไปป์</span><span class="chip">ยีนส์</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">📸</span><h3>มีเดีย</h3><div class="ppl"><span class="chip">เฟรน</span><span class="chip">ฝนดาว</span></div></article>
-      <article class="tcard"><span class="ic" aria-hidden="true">🎸</span><h3>นมัสการ</h3><div class="ppl"><span class="chip">ปราบ</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🎤</span><h3>MC / นำกิจกรรม</h3><div class="ppl"><span class="when">ศุกร์ค่ำ</span><span class="chip">อั๋น</span><span class="chip">พิม</span><span class="when">เสาร์เช้า</span><span class="chip">ช้าง</span><span class="chip">ไปป์</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🎉</span><h3>นันทนาการ</h3><div class="ppl"><span class="when">เสาร์บ่าย</span><span class="chip">แบงค์</span><span class="chip">กาญจน์</span><span class="chip">ยีนส์</span><span class="chip">ไปป์</span><span class="chip u">หน่วย Youth A</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">☀️</span><h3>Morning Club</h3><div class="ppl"><span class="when">เสาร์ 07.00–08.00</span><span class="chip u">หน่วย NJ</span><span class="chip u">หน่วย NG</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">📸</span><h3>มีเดีย</h3><div class="ppl"><span class="chip">ฝนดาว</span><span class="chip">เดียร์</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">🎸</span><h3>นมัสการ</h3><div class="ppl"><span class="chip">ปราบ</span><span class="chip">โจ๊ก</span></div></article>
+      <article class="tcard"><span class="ic" aria-hidden="true">📖</span><h3>พระวจนะ</h3><div class="ppl"><span class="chip">หนึ่ง</span></div></article>
     </div>
   </section>
   <section id="venue" hidden>
